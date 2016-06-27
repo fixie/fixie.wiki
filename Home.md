@@ -20,8 +20,20 @@ When considering which Issues, Pull Requests, and feature requests will be *in* 
 
 Supporting .NET Core requires several breaking changes to Fixie's test runner API, command line arguments, and the like, so 1.x *will never support it*. 2.x represents those breaking changes and is a work in progress. For more detailed progress and discussion on .NET Core, see [Issue #145 - Support .NET Core](https://github.com/fixie/fixie/issues/145).
 
-Version | Console Runner | Test Driven .NET | VS Test Explorer | AppVeyor | Team City | dotnet test
-------- | -------------- | -------------- | ---------------- | -------- | -------- | -----------
-1.x | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :no_entry_sign:
-2.x (not yet released) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌
+Feature | 1.x | 2.x (Not Yet Released)
+------- | --- | ----------------------
+Console Runner (64 bit) | ✅ | ❌ 
+Console Runner (32 bit) | ✅ | ❌ 
+TestDriven.NET | ✅ | ❌ 
+Visual Studio Test Explorer (Legacy) | ✅ | :no_entry_sign: See dotnet test - IDE Mode 
+AppVeyor | ✅ | ❌ 
+TeamCity | ✅ | ❌ 
+NUnit XML | ✅ | ❌ 
+xUnit XML | ✅ | ❌ 
+dotnet test - Console Mode | :no_entry_sign: | ❌ 
+dotnet test - IDE Mode | :no_entry_sign: | ❌ 
 
+Key:
+* ✅ Supported.
+* :x: Not yet supported. Work in progress.
+* 🚫 Will never be supported.
