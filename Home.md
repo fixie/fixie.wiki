@@ -6,7 +6,7 @@ For the time being, the *master* branch represents the stable 1.x development, a
 
 The 2.x series may or may not include additional breaking changes to the testing convention API, though the scope of .NET Core support may push that to some future 3.x release.
 
-## 
+## Feature Requests
 
 When considering which Issues, Pull Requests, and feature requests will be *in* or *out*, we'll need to consider the following questions, which align with the project's goals:
 
