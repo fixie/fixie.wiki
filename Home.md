@@ -18,7 +18,7 @@ When considering which Issues, Pull Requests, and feature requests will be *in* 
 
 ## .NET Core Progress
 
-Supporting .NET Core requires several breaking changes to Fixie's test runner API, command line arguments, and the like, so 1.x *will never support it*. 2.x represents those breaking changes and is a work in progress.
+Supporting .NET Core requires several breaking changes to Fixie's test runner API, command line arguments, and the like, so 1.x *will never support it*. 2.x represents those breaking changes and is a work in progress. For more detailed progress and discussion on .NET Core, see [Issue #145 - Support .NET Core](https://github.com/fixie/fixie/issues/145).
 
 Version | Console Runner | Test Driven .NET | VS Test Explorer | AppVeyor | Team City | dotnet test
 ------- | -------------- | -------------- | ---------------- | -------- | -------- | -----------
