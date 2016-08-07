@@ -30,10 +30,10 @@ AppVeyor | ✅ | ✅ | ❌
 TeamCity | ✅ | ✅ | ❌ 
 NUnit XML | ✅ | ✅ | ❌ 
 xUnit XML | ✅ | ✅ | ❌ 
-dotnet test - Console Mode | :no_entry_sign: | ❌ | ❌ 
+dotnet test - Console Mode | :no_entry_sign: | ✅ | ❌ 
 dotnet test - IDE Mode | :no_entry_sign: | ❌ | ❌ 
 
-\* 2.x has not yet been released. First pre-release expected week of July 4.
+\* 2.x has not yet been released. First pre-release expected week of August 8.
 
 Key:
 * ✅ Supported.
