@@ -22,20 +22,20 @@ Supporting .NET Core requires several breaking changes to Fixie's test runner AP
 
 Feature | 1.x | 2.x* (net452) | 2.x* (xplat)
 ------- | --- | ------------- | ------------
-Console Runner (64 bit) | ✅ | ✅ | ❌ 
-Console Runner (32 bit) | ✅ | ❌ | ❌ 
-TestDriven.NET | ✅ | ✅ | ❌ 
-Visual Studio Test Explorer (Legacy) | ✅ | ✅ | :no_entry_sign: 
-AppVeyor | ✅ | ✅ | ❌ 
-TeamCity | ✅ | ✅ | ❌ 
-NUnit XML | ✅ | ✅ | ❌ 
-xUnit XML | ✅ | ✅ | ❌ 
-dotnet test - Console Mode | :no_entry_sign: | ✅ | ❌ 
-dotnet test - IDE Mode | :no_entry_sign: | ❌ | ❌ 
+Console Runner (64 bit) | :white_check_mark: | :white_check_mark: | :x: 
+Console Runner (32 bit) | :white_check_mark: | :x: | :x: 
+TestDriven.NET | :white_check_mark: | :white_check_mark: | :x: 
+Visual Studio Test Explorer (Legacy) | :white_check_mark: | :white_check_mark: | :no_entry_sign: 
+AppVeyor | :white_check_mark: | :white_check_mark: | :x: 
+TeamCity | :white_check_mark: | :white_check_mark: | :x: 
+NUnit XML | :white_check_mark: | :white_check_mark: | :x: 
+xUnit XML | :white_check_mark: | :white_check_mark: | :x: 
+dotnet test - Console Mode | :no_entry_sign: | :white_check_mark: | :x: 
+dotnet test - IDE Mode | :no_entry_sign: | :white_check_mark: | :x: 
 
-\* 2.x has not yet been released. First pre-release expected week of August 8.
+\* 2.x has not yet been released. First pre-release expected week of August 15.
 
 Key:
-* ✅ Supported.
+* :white_check_mark: Supported.
 * :x: Not yet supported. Work in progress.
-* 🚫 Will never be supported.
+* :no_entry_sign: Will never be supported.
