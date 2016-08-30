@@ -33,7 +33,7 @@ xUnit XML | :white_check_mark: | :white_check_mark: | :x:
 dotnet test - Console Mode | :no_entry_sign: | :white_check_mark: | :x: 
 dotnet test - IDE Mode | :no_entry_sign: | :white_check_mark: | :x: 
 
-\* 2.x has not yet been released. First pre-release expected week of August 15.
+\* 2.x has not yet been released. First pre-release expected week of August 29.
 
 Key:
 * :white_check_mark: Supported.
