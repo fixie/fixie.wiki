@@ -20,7 +20,7 @@ When considering which Issues, Pull Requests, and feature requests will be *in* 
 
 Supporting .NET Core requires several breaking changes to Fixie's test runner API, command line arguments, and the like, so 1.x *will never support it*. 2.x represents those breaking changes and is a work in progress. For more detailed progress and discussion on .NET Core, see [Issue #145 - Support .NET Core](https://github.com/fixie/fixie/issues/145).
 
-Feature | 1.x | 2.x* (net452) | 2.x* (xplat)
+Feature | 1.x | 2.x* (net45) | 2.x* (xplat)
 ------- | --- | ------------- | ------------
 Console Runner (64 bit) | :white_check_mark: | :white_check_mark: | :x: 
 Console Runner (32 bit) | :white_check_mark: | :x: | :x: 
