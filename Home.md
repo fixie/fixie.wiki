@@ -33,7 +33,7 @@ xUnit XML | :white_check_mark: | :white_check_mark: | :x:
 dotnet test - Console Mode | :no_entry_sign: | :white_check_mark: | :x: 
 dotnet test - IDE Mode | :no_entry_sign: | :white_check_mark: | :x: 
 
-\* 2.0.0-alpha-0001 is available for experimentation and feedback, but should not be considered ready for production.
+\* 2.0.0-alpha-* releases are available for experimentation and feedback, but should not be considered ready for production.
 
 Key:
 * :white_check_mark: Supported.
