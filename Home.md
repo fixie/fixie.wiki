@@ -2,9 +2,7 @@
 
 ## Branches
 
-For the time being, the *master* branch represents the stable 1.x development, and the *dev* branch represents 2.x breaking changes required or strongly suggested by moving to support testing of .NET Core projects.
-
-The 2.x series may or may not include additional breaking changes to the testing convention API, though the scope of .NET Core support may push that to some future 3.x release.
+For the time being, the *master* branch represents the stable 1.x development, and the *dev* branch represents 2.x breaking changes, most of which are required or strongly suggested by moving to support testing of .NET Core projects.
 
 ## Feature Requests
 
@@ -18,20 +16,26 @@ When considering which Issues, Pull Requests, and feature requests will be *in* 
 
 ## .NET Core Progress
 
-Supporting .NET Core requires several breaking changes to Fixie's test runner API, command line arguments, and the like, so 1.x *will never support it*. 2.x represents those breaking changes and is a work in progress. For more detailed progress and discussion on .NET Core, see [Issue #145 - Support .NET Core](https://github.com/fixie/fixie/issues/145).
+During the summer and fall of 2016, we developed a 2.0.0-alpha-0001 release within an experimental branch with a few goals around .NET Core:
 
-Feature | 1.x | 2.x* (net45) | 2.x* (xplat)
-------- | --- | ------------- | ------------
-Console Runner (64 bit) | :white_check_mark: | :white_check_mark: | :x: 
-Console Runner (32 bit) | :white_check_mark: | :x: | :x: 
+* Support for testing .NET Core "preview" tooling project types (project.json / *.xproj)
+* Cross compiling against the regular .NET Framework and the new netstandard.
+* Integration with the `dotnet test` command line tooling.
+
+For those currently working on project.json / *.xproj projects, that alpha release is worth experimenting with. However, as Microsoft dramatically shifted their .NET Core tooling so that it is built atop MSBuild, they have introduced significant breaking changes while introducing a new VS2017 prerequisite. These outside forces mean that the experimental .NET Core branch is essentially dead.
+
+Further work on true support for .NET Core is therefore partly on hold until the dust finally settles. The experimental branch includes a lot of valuable changes, though, which will be salvaged for the next 2.x release regardless of when the .NET Core tooling reaches RTM.
+
+Feature | 1.x | 2.0.0-alpha-0001 (net45)
+------- | --- | ------------- 
+Console Runner (64 bit) | :white_check_mark: | :white_check_mark:
+Console Runner (32 bit) | :white_check_mark: | :x: 
 TestDriven.NET | :white_check_mark: | :x: | :x: 
-VS Test Explorer | :white_check_mark: | :white_check_mark: | :x: 
-AppVeyor | :white_check_mark: | :white_check_mark: | :x: 
-TeamCity | :white_check_mark: | :white_check_mark: | :x: 
-NUnit XML | :white_check_mark: | :white_check_mark: | :x: 
-xUnit XML | :white_check_mark: | :white_check_mark: | :x: 
-
-\* 2.0.0-alpha-* releases are available for experimentation and feedback, but should not be considered ready for production.
+VS Test Explorer | :white_check_mark: | :white_check_mark:
+AppVeyor | :white_check_mark: | :white_check_mark:
+TeamCity | :white_check_mark: | :white_check_mark:
+NUnit XML | :white_check_mark: | :white_check_mark:
+xUnit XML | :white_check_mark: | :white_check_mark:
 
 Key:
 * :white_check_mark: Supported.
