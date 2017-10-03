@@ -18,7 +18,7 @@ When considering which Issues, Pull Requests, and feature requests will be *in* 
 
 ## .NET Core Support
 
-Prerelease version 2.0.0-alpha-0002 is ready for early adopters to experiment with.
+Prerelease version 2.0.0-alpha-0003 is ready for early adopters to experiment with.
 
 See https://github.com/fixie/fixie.integration for a working example of a solution which depends on the new tooling.
 
@@ -27,15 +27,14 @@ VS2017 Update 3 and above are officially supported, and only for the modern comp
 Known issues:
 
 * TestDriven.NET integration only works for test assemblies targeting the full .NET Framework. .NET Core support depends on TestDriven.NET itself adopting .NET Core.
-* Test Explorer will have no source code line number information available for projects targeting .NET Core. You will not be able to double-click an item in Test Explorer to navigate to the code for that test, and you will not be able to get right-click context menu items on test methods to run those tests. You'll have to view and run tests only through Test Explorer.
 
 To install the Fixie library, add the following package to your test assembly:
 
-`dotnet add package Fixie --version 2.0.0-alpha-0002`
+`dotnet add package Fixie --version 2.0.0-alpha-0003`
 
 To install the `dotnet fixie` command, add the following package to your test assembly:
 
-`dotnet add package Fixie.Console --version 2.0.0-alpha-0002`
+`dotnet add package Fixie.Console --version 2.0.0-alpha-0003`
 
 From within a test project folder,
 
