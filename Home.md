@@ -18,11 +18,11 @@ When considering which Issues, Pull Requests, and feature requests will be *in* 
 
 ## .NET Core Support
 
-Prerelease version 2.0.0-alpha-0003 is ready for early adopters to experiment with.
+Prerelease version 2.0.0-alpha-0004 is ready for early adopters to experiment with.
 
 See https://github.com/fixie/fixie.integration for a working example of a solution which depends on the new tooling.
 
-VS2017 Update 3 and above are officially supported, and only for the modern compact csproj format.  It would be useful to get information on whether there are issues on VS2015 and the older verbose csproj format in case it's easy to improve that scenario, but we may have to use 2017 as a cutoff for 2.x, since so much of the surrounding ecosystem has changed.
+VS2017 version 15.5.2 and above is officially supported, and only for the modern compact csproj format. End users' test projects must target net471 or higher, netcoreapp2.0 or higher, or a combination of those when multitargeting. Fixie 2.x represents a clean break with older frameworks, due to the dramatic change in the .NET ecosystem. To work with older .NET Framework versions, use Fixie 1.x. To work with older netcoreapp versions, use xUnit.
 
 Known issues:
 
@@ -30,11 +30,11 @@ Known issues:
 
 To install the Fixie library, add the following package to your test assembly:
 
-`dotnet add package Fixie --version 2.0.0-alpha-0003`
+`dotnet add package Fixie --version 2.0.0-alpha-0004`
 
 To install the `dotnet fixie` command, add the following package to your test assembly:
 
-`dotnet add package Fixie.Console --version 2.0.0-alpha-0003`
+`dotnet add package Fixie.Console --version 2.0.0-alpha-0004`
 
 From within a test project folder,
 
