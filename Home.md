@@ -2,9 +2,7 @@
 
 ## Branches
 
-The *master* branch represents the stable 1.x development.
-
-The *develop* branch represents 2.x breaking changes, most of which are required or strongly suggested by moving to support testing of .NET Core projects.
+The *master* branch represents the 2.x breaking changes as we approach a 2.0 release.
 
 ## Feature Requests
 
@@ -18,11 +16,11 @@ When considering which Issues, Pull Requests, and feature requests will be *in* 
 
 ## Fixie 2.x's .NET Core Support
 
-Prerelease version 2.0.0-alpha-0004 is ready for early adopters to experiment with.
+Prerelease version 2.0.0-beta-0001 is ready for early adopters to experiment with.
 
 See https://github.com/fixie/fixie.integration for a working example of a solution which depends on the new tooling.
 
-VS2017 version 15.5.2 and above is officially supported. DotNet SDK 2.1.2 and above is officially supported. Only the modern compact csproj format is supported. End users' test projects must target net471 or higher, netcoreapp2.0 or higher, or a combination of those when multitargeting. Fixie 2.x represents a clean break with older frameworks, due to the dramatic change in the .NET ecosystem. To work with older .NET Framework versions, use Fixie 1.x. To work with older netcoreapp versions, use xUnit.
+VS2017 version 15.5.2 and above is officially supported. DotNet SDK 2.1.2 and above is officially supported. Only the modern compact csproj format is supported. End users' test projects must target net471 or higher, netcoreapp2.0 or higher, or a combination of those when multitargeting. Fixie 2.x represents a clean break with older frameworks, due to the dramatic change in the .NET ecosystem. To work with older .NET Framework versions, use Fixie 1.x or xUnit. To work with older netcoreapp versions, use xUnit.
 
 Known issues:
 
@@ -30,11 +28,11 @@ Known issues:
 
 To install the Fixie library, add the following package to your test assembly:
 
-`dotnet add package Fixie --version 2.0.0-alpha-0004`
+`dotnet add package Fixie --version 2.0.0-beta-0001`
 
 To install the `dotnet fixie` command, add the following package to your test assembly:
 
-`dotnet add package Fixie.Console --version 2.0.0-alpha-0004`
+`dotnet add package Fixie.Console --version 2.0.0-beta-0001`
 
 From within a test project folder,
 
