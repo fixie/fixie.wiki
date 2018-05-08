@@ -385,7 +385,7 @@ public class TestingConvention : Discovery
     public TestingConvention(string[] include)
     {
         Methods
-            .Where(x => MethodHasAnyDesiredCategory(x, inclue));
+            .Where(x => MethodShouldRun(x, include));
     }
 
     static bool MethodShouldRun(MethodInfo method, string[] include)
