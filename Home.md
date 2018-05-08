@@ -292,7 +292,7 @@ public class TestingConvention : Discovery, Execution
 }
 ```
 
-Here, we customize the discovery phase so that if a method appears in a test class but is named "SetUp", Fixie will not be consider it to be a test method. `SetUp()`, if present, will no longer be invoked by the test runner during the test class lifecycle.
+Here, we customize the discovery phase so that if a method appears in a test class but is named "SetUp", Fixie will not consider it to be a test method. `SetUp()`, if present, will no longer be invoked by the test runner during the test class lifecycle.
 
 Next, we customize the execution phase so that *we* will invoke `SetUp()` ourselves, exactly when we want to: right after test class instantiation, right before a test case is executed.
 
