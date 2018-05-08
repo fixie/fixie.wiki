@@ -430,7 +430,7 @@ public class ExampleTests
 Lastly, we can optionally include categories at the command line:
 
 ```
-dotnet fixie --configuration Debug -- --include LongRunning --include Integration
+dotnet fixie --configuration Release -- --include LongRunning --include Integration
 ```
 
 At runtime, the values after `--` are bound to the `TestingConvention` constructor parameters by naming convention and type hints: `new string[] { "LongRunning", "Integration" }`. Most arguments will naturally appear as `--name value` pairs. However, if a constructor argument is a `bool`, then you can avoid an explicit value and simply include the `--name` to signify `true`.
