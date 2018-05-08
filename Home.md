@@ -4,7 +4,7 @@ Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis 
 
 ## Quick Start
 
-Add a test project to your solution. Target `net452` or higher, `netcoreapp2.0` or higher, or a combination. Reference the Fixie and Fixie.Console NuGet packages. Install a third-party assertion library such as [Shouldly](https://nuget.org/packages/Shouldly/). Unlike MSTest and xUnit, **do not reference Microsoft.NET.Test.Sdk**.
+Add a test project to your solution. Target `net452` or higher, `netcoreapp2.0` or higher, or a combination. Reference the [Fixie](https://www.nuget.org/packages/Fixie/) and [Fixie.Console](https://www.nuget.org/packages/Fixie.Console/) NuGet packages. Install a third-party assertion library such as [Shouldly](https://nuget.org/packages/Shouldly/). Unlike MSTest and xUnit, **do not reference Microsoft.NET.Test.Sdk**.
 
 ```xml
 <!-- Example.Tests.csproj -->
@@ -22,6 +22,7 @@ Add a test project to your solution. Target `net452` or higher, `netcoreapp2.0` 
 
 </Project>
 ```
+
 Add a test class to the project. By default, a test class is any class whose name ends with Tests, and public methods in that class will be treated as tests. The test class will be instantiated once per test class, like xUnit does. These defaults can be customized, but provide a simple starting point:
 
 ```cs
@@ -45,18 +46,16 @@ public class CalculatorTests
 
 To run your tests from the command line, navigate into the test project folder and execute `dotnet fixie`:
 
-```ps1
-$ cd Example.Tests
-$ dotnet fixie
-
-Running Example.Tests (netcoreapp2.0)
-
-2 passed, took 0.02 seconds
-
-Running Example.Tests (net471)
-
-2 passed, took 0.01 seconds
-```
+> $ cd Example.Tests
+> $ dotnet fixie
+> 
+> Running Example.Tests (netcoreapp2.0)
+> 
+> 2 passed, took 0.02 seconds
+> 
+> Running Example.Tests (net471)
+> 
+> 2 passed, took 0.01 seconds
 
 To run your tests from inside Visual Studio, open Test Explorer (`Test` \ `Windows` \ `Test Explorer`). Rebuild your solution and click `Run All` to get started.
 
@@ -154,36 +153,34 @@ Test Explorer includes a bitness setting, seen at `Test` \ `Test Settings` \ `De
 
 ## Command Line Arguments
 
-```bash
-Usage: dotnet fixie [options] [-- [custom arguments]...]
-
-
-    --configuration name
-        The configuration under which to build. When this option
-        is omitted, the default configuration is `Debug`.
-
-    --no-build
-        Skip building the test project prior to running it.
-
-    --framework name
-        Only run test assemblies targeting a specific framework.
-
-    --report path
-        Write test results to the specified path, using the
-        xUnit XML format.
-
-    --team-city <on|off>
-        When this option is omitted, the runner detects the need
-        for TeamCity-formatted console output. Use this option
-        to force TeamCity output on or off.
-
-    --");
-        Signifies the end of built-in arguments and the beginning
-        of custom arguments.
-
-    custom arguments
-        Arbitrary arguments made available to custom discovery/execution classes.
-```
+> Usage: dotnet fixie [options] [-- [custom arguments]...]
+> 
+> 
+>     --configuration name
+>         The configuration under which to build. When this option
+>         is omitted, the default configuration is `Debug`.
+> 
+>     --no-build
+>         Skip building the test project prior to running it.
+> 
+>     --framework name
+>         Only run test assemblies targeting a specific framework.
+> 
+>     --report path
+>         Write test results to the specified path, using the
+>         xUnit XML format.
+> 
+>     --team-city <on|off>
+>         When this option is omitted, the runner detects the need
+>         for TeamCity-formatted console output. Use this option
+>         to force TeamCity output on or off.
+> 
+>     --
+>         Signifies the end of built-in arguments and the beginning
+>         of custom arguments.
+> 
+>     custom arguments
+>         Arbitrary arguments made available to custom discovery/execution classes.
 
 ## Custom Command Line Arguments
 
@@ -192,7 +189,6 @@ A discovery or execution customization class can access arbitrary command line a
 For instance, let's say you want to mark some of your tests as being in special categories, such as those which take a long time to run, or those which perform full integration tests with less-than-reliable systems. You'd like these to run only when you explicitly ask for them. First, define a few attributes:
 
 ```cs
-
 using System;
 
 [AttributeUsage(AttributeTargets.Method, Inherited = false)]
@@ -206,8 +202,8 @@ public class LongRunning : Category { }
 
 [AttributeUsage(AttributeTargets.Method, Inherited = false)]
 public class Integration : Category { }
-
 ```
+
 Next, our testing convention accepts an optional array of category names in its constructor, and uses them to customize the discovery phase: *a method with one of these attributes isn't a test method unless the user asked for it to run*.
 
 ```cs
@@ -233,6 +229,7 @@ public class TestingConvention : Discovery
 
 Armed with this testing convention, test methods can be marked with these optional categories:
 
+```cs
 using Fixie.Integration;
 using Shouldly;
 
@@ -247,7 +244,7 @@ public class ExampleTests
     [Integration]
     public void IntegrateWithUnreliableService()
     {
-        //An integration test more likely to pass meaningfully during a CI build.
+        //An integration test intended for a CI build.
     }
 
     public void AlwaysRuns()
@@ -256,11 +253,10 @@ public class ExampleTests
     }
 }
 ```
+
 Lastly, we can optionally include categories at the command line:
 
-```bash
-dotnet fixie --configuration Debug -- --include LongRunning --include Integration
-```
+> dotnet fixie --configuration Debug -- --include LongRunning --include Integration
 
 At runtime, the values after `--` are bound to the `TestingConvention` constructor parameters by naming convention and type hints: `new string[] { "LongRunning", "Integration" }`. Most arguments will naturally appear as `--name value` pairs. However, if a constructor argument is a `bool`, then you can avoid an explicit value and simply include the `--name` to signify `true`.
 
