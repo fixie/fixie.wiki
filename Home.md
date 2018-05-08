@@ -160,6 +160,87 @@ public class CalculatorTester
 
 ## Customizing the Execution Phase
 
+By default, the test class execution phase performs the following steps for each discovered test class:
+
+> For each test method in the test class:
+>     Construct the test class using its default constructor.
+>     Invoke the test method.
+>     Dispose of the test class instance, if it is `IDisposable`.
+
+In other words, your test classes are constructed frequently, like xUnit, meaning that you can use the constructor and `Dispose()` methods for test setup and test teardown.
+
+However, if you don't want to use this default test class lifecycle, you can define your own. For example, say you wish to instead have the *infrequent* test class construction familiar to NUnit users:
+
+> Construct the test class using its default constructor.
+> For each test method in the test class:
+>     Invoke the test method.
+> Dispose of the test class instance, if it is `IDisposable`.
+
+To define such a test class lifecycle, customize the execution phase:
+
+```cs
+public class TestingConvention : Execution
+{
+    public void Execute(TestClass testClass)
+    {
+        var instance = testClass.Construct();
+
+        testClass.RunCases(@case =>
+        {
+            @case.Execute(instance);
+        });
+
+        instance.Dispose();
+    }
+}
+```
+
+Lastly, write test classes which use your new testing convention:
+
+```cs
+public class CalculatorTests
+{
+    private readonly Calculator calculator;
+
+    public CalculatorTests()
+    {
+        calculator = new Calculator();
+    }
+
+    public void ShouldAdd()
+    {
+        calculator.Add(2, 3).ShouldBe(5);
+    }
+
+    public void ShouldSubtract()
+    {
+        calculator.Subtract(5, 3).ShouldBe(2);
+    }
+}
+```
+
+With this testing convention in place, CalculatorTests would be constructed once, and the Calculator instance would be shared across both tests.
+
+For completeness, this means that the default Execution implementation, when you provide no such Execution class yourself, is:
+
+```cs
+class DefaultExecution : Execution
+{
+    public void Execute(TestClass testClass)
+    {
+        testClass.RunCases(@case =>
+        {
+            var instance = testClass.Construct();
+
+            @case.Execute(instance);
+
+            instance.Dispose();
+        });
+    }
+}
+```
+
+By defining your own Execution, you control every aspect of the test class lifecycle: construction frequency, what steps to take before and after each test class, what steps to take before and after each test case, etc.
 
 ## Putting it All Together
 
