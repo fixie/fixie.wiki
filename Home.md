@@ -46,16 +46,18 @@ public class CalculatorTests
 
 To run your tests from the command line, navigate into the test project folder and execute `dotnet fixie`:
 
-> $ cd Example.Tests
-> $ dotnet fixie
-> 
-> Running Example.Tests (netcoreapp2.0)
-> 
-> 2 passed, took 0.02 seconds
-> 
-> Running Example.Tests (net471)
-> 
-> 2 passed, took 0.01 seconds
+```
+$ cd Example.Tests
+$ dotnet fixie
+
+Running Example.Tests (netcoreapp2.0)
+
+2 passed, took 0.02 seconds
+
+Running Example.Tests (net471)
+
+2 passed, took 0.01 seconds
+```
 
 To run your tests from inside Visual Studio, open Test Explorer (`Test` \ `Windows` \ `Test Explorer`). Rebuild your solution and click `Run All` to get started.
 
@@ -153,34 +155,36 @@ Test Explorer includes a bitness setting, seen at `Test` \ `Test Settings` \ `De
 
 ## Command Line Arguments
 
-> Usage: dotnet fixie [options] [-- [custom arguments]...]
-> 
-> 
->     --configuration name
->         The configuration under which to build. When this option
->         is omitted, the default configuration is `Debug`.
-> 
->     --no-build
->         Skip building the test project prior to running it.
-> 
->     --framework name
->         Only run test assemblies targeting a specific framework.
-> 
->     --report path
->         Write test results to the specified path, using the
->         xUnit XML format.
-> 
->     --team-city <on|off>
->         When this option is omitted, the runner detects the need
->         for TeamCity-formatted console output. Use this option
->         to force TeamCity output on or off.
-> 
->     --
->         Signifies the end of built-in arguments and the beginning
->         of custom arguments.
-> 
->     custom arguments
->         Arbitrary arguments made available to custom discovery/execution classes.
+```
+Usage: dotnet fixie [options] [-- [custom arguments]...]
+
+
+    --configuration name
+        The configuration under which to build. When this option
+        is omitted, the default configuration is `Debug`.
+
+    --no-build
+        Skip building the test project prior to running it.
+
+    --framework name
+        Only run test assemblies targeting a specific framework.
+
+    --report path
+        Write test results to the specified path, using the
+        xUnit XML format.
+
+    --team-city <on|off>
+        When this option is omitted, the runner detects the need
+        for TeamCity-formatted console output. Use this option
+        to force TeamCity output on or off.
+
+    --
+        Signifies the end of built-in arguments and the beginning
+        of custom arguments.
+
+    custom arguments
+        Arbitrary arguments made available to custom discovery/execution classes.
+```
 
 ## Custom Command Line Arguments
 
@@ -256,7 +260,9 @@ public class ExampleTests
 
 Lastly, we can optionally include categories at the command line:
 
-> dotnet fixie --configuration Debug -- --include LongRunning --include Integration
+```
+dotnet fixie --configuration Debug -- --include LongRunning --include Integration
+```
 
 At runtime, the values after `--` are bound to the `TestingConvention` constructor parameters by naming convention and type hints: `new string[] { "LongRunning", "Integration" }`. Most arguments will naturally appear as `--name value` pairs. However, if a constructor argument is a `bool`, then you can avoid an explicit value and simply include the `--name` to signify `true`.
 
