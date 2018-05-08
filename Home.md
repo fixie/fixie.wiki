@@ -118,7 +118,7 @@ public class InputParameterSource : ParameterSource
 {
     public IEnumerable<object[]> GetParameters(MethodInfo method)
     {
-        var inputAttributes = method.GetCustomAttributes<InputAttribute>().ToArray();
+        var inputAttributes = method.GetCustomAttributes<Input>().ToArray();
 
         foreach (var input in inputAttributes)
             yield return input.Parameters;
