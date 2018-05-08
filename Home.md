@@ -105,7 +105,7 @@ public class TestingConvention : Discovery
     public TestingConvention()
     {
         Classes
-            .Where(x => x.Has<TestFixture>());
+            .Where(x => x.Has<TestClass>());
 
         Methods
             .Where(x => x.Has<Test>());
