@@ -315,7 +315,7 @@ With this convention, we can write test classes in a few ways:
 4. Visual Studio Test Explorer - See details below.
 5. TestDriven.NET - The TestDriven.NET plugin itself does not yet support .NET Core runs, and it does not work for test projects that have multiple `<TargetFrameworks>`. Instead, it can only be expected to work if you have a single netXX framework listed in the *singular* `<TargetFramework>` tag.
 
-## Visual Studio's Test Adapter
+## Visual Studio's Test Explorer
 
 Unlike other test frameworks, **do not reference Microsoft.NET.Test.Sdk** for Test Explorer support. Instead, simply reference the Fixie package.
 
@@ -455,10 +455,6 @@ Installation and usage within an F# test project is essentially the same as for 
 
   <ItemGroup>
     <Compile Include="CalculatorTests.fs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Fixie.Integration\Fixie.Integration.csproj" />
   </ItemGroup>
 
 </Project>
