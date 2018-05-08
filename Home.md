@@ -73,7 +73,7 @@ Each discovered test method name is a `Test`. When such a test method is paramet
 
 ## Customizing the Discovery Phase
 
-To customize the test discovery phase, place a subclass of `Discovery` in your test project. From the constructor, you can customize the discovery phase's behavior for discovery test classes, test methods in those classes, and input parameters for parameterized test methods.
+To customize the test discovery phase, place a subclass of `Discovery` in your test project. From the constructor, you can customize the discovery phase's behavior for discovering test classes, test methods in those classes, and input parameters for parameterized test methods.
 
 For example, say you wish to mark test classes with a `[TestClass]` attribute instead of the default "*Tests" naming convention, and you wish to mark test methods with a `[Test]` attribute instead of the default inclusion of all public methods. Additionally, you'd like to allow for parameterized tests by placing `[Input(1, "B", 3.0)]` attributes on a test method. Begin by defining those attributes:
 
