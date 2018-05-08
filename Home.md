@@ -357,7 +357,7 @@ Usage: dotnet fixie [options] [-- [custom arguments]...]
 
 ## Custom Command Line Arguments
 
-A discovery or execution customization class can access arbitrary command line arguments. Any command line line arguments which appear after the special `--` separator argument will be model-bound to your constructor arguments.
+A discovery or execution customization class can access arbitrary command line arguments. Any command line arguments which appear after the special `--` separator argument will be model-bound to your constructor arguments.
 
 For instance, let's say you want to mark some of your tests as being in special categories, such as those which take a long time to run, or those which perform full integration tests with less-than-reliable systems. You'd like these to run only when you explicitly ask for them. First, define a few attributes:
 
