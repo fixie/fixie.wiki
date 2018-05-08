@@ -78,7 +78,6 @@ To customize the test discovery phase, place a subclass of `Discovery` in your t
 For example, say you wish to mark test classes with a `[TestClass]` attribute instead of the default "*Tests" naming convention, and you wish to mark test methods with a `[Test]` attribute instead of the default inclusion of all public methods. Additionally, you'd like to allow for parameterized tests by placing `[Input(1, "B", 3.0)]` attributes on a test method. Begin by defining those attributes:
 
 ```cs
-
 [AttributeUsage(AttributeTargets.Class)]
 public class TestClass : Attribute { }
 
@@ -100,6 +99,8 @@ public class Input : Attribute
 Next, customize the discovery phase:
 
 ```cs
+using Fixie;
+
 public class TestingConvention : Discovery
 {
     public TestingConvention()
@@ -183,6 +184,8 @@ Dispose of the test class instance, if it is IDisposable.
 To customize the test execution phase, place a subclass of `Execution` in your test project.
 
 ```cs
+using Fixie;
+
 public class TestingConvention : Execution
 {
     public void Execute(TestClass testClass)
@@ -362,8 +365,6 @@ A discovery or execution customization class can access arbitrary command line a
 For instance, let's say you want to mark some of your tests as being in special categories, such as those which take a long time to run, or those which perform full integration tests with less-than-reliable systems. You'd like these to run only when you explicitly ask for them. First, define a few attributes:
 
 ```cs
-using System;
-
 [AttributeUsage(AttributeTargets.Method, Inherited = false)]
 public abstract class Category : Attribute
 {
@@ -380,6 +381,8 @@ public class Integration : Category { }
 Next, our testing convention accepts an optional array of category names in its constructor, and uses them to customize the discovery phase: *a method with one of these attributes isn't a test method unless the user asked for it to run*.
 
 ```cs
+using Fixie;
+
 public class TestingConvention : Discovery
 {
     public TestingConvention(string[] include)
@@ -403,9 +406,6 @@ public class TestingConvention : Discovery
 Armed with this testing convention, test methods can be marked with these optional categories:
 
 ```cs
-using Fixie.Integration;
-using Shouldly;
-
 public class ExampleTests
 {
     [LongRunning]
@@ -467,7 +467,6 @@ Installation and usage within an F# test project is essentially the same as for 
 ```fs
 module FSharp.Tests.CalculatorTests
 
-open Fixie.Integration
 open Shouldly
 
 let ShouldAdd() =
