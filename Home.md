@@ -166,7 +166,7 @@ By default, the test class execution phase performs the following steps for each
 For each test method in the test class:
     Construct the test class using its default constructor.
     Invoke the test method.
-    Dispose of the test class instance, if it is `IDisposable`.
+    Dispose of the test class instance, if it is IDisposable.
 ```
 
 In other words, your test classes are constructed frequently, like xUnit, meaning that you can use the constructor and `Dispose()` methods for test setup and test teardown.
@@ -177,7 +177,7 @@ However, if you don't want to use this default test class lifecycle, you can def
 Construct the test class using its default constructor.
 For each test method in the test class:
     Invoke the test method.
-Dispose of the test class instance, if it is `IDisposable`.
+Dispose of the test class instance, if it is IDisposable.
 ```
 
 To customize the test execution phase, place a subclass of `Execution` in your test project.
