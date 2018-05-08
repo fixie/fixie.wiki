@@ -1,27 +1,320 @@
-# Project Roadmap
+# Fixie: Modern Testing for .NET
 
-## Branches
+Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis on low-ceremony defaults and flexible customization.
 
-## Fixie 2.x's .NET Core Support
+## Quick Start
 
-Prerelease version 2.0.0-beta-0001 is ready for early adopters to experiment with.
+Add a test project to your solution. Target `net452` or higher, `netcoreapp2.0` or higher, or a combination. Reference the Fixie and Fixie.Console NuGet packages. Install a third-party assertion library such as [Shouldly](https://nuget.org/packages/Shouldly/). Unlike MSTest and xUnit, **do not reference Microsoft.NET.Test.Sdk**.
 
-See https://github.com/fixie/fixie.integration for a working example of a solution which depends on the new tooling.
+```xml
+<!-- Example.Tests.csproj -->
+<Project Sdk="Microsoft.NET.Sdk">
 
-VS2017 version 15.5.2 and above is officially supported. DotNet SDK 2.1.2 and above is officially supported. Only the modern compact csproj format is supported. End users' test projects must target net471 or higher, netcoreapp2.0 or higher, or a combination of those when multitargeting. Fixie 2.x represents a clean break with older frameworks, due to the dramatic change in the .NET ecosystem. To work with older .NET Framework versions, use Fixie 1.x or xUnit. To work with older netcoreapp versions, use xUnit.
+  <PropertyGroup>
+    <TargetFrameworks>netcoreapp2.0;net471</TargetFrameworks>
+  </PropertyGroup>
 
-Known issues:
+  <ItemGroup>
+    <PackageReference Include="Fixie" Version="2.0.0" />
+    <PackageReference Include="Shouldly" Version="2.8.3" />
+    <DotNetCliToolReference Include="Fixie.Console" Version="2.0.0" />
+  </ItemGroup>
 
-* TestDriven.NET integration only works for test assemblies targeting the full .NET Framework. .NET Core support depends on TestDriven.NET itself adopting .NET Core.
+</Project>
+```
+Add a test class to the project. By default, a test class is any class whose name ends with Tests, and public methods in that class will be treated as tests. The test class will be instantiated once per test class, like xUnit does. These defaults can be customized, but provide a simple starting point:
 
-To install the Fixie library, add the following package to your test assembly:
+```cs
+using Shouldly;
 
-`dotnet add package Fixie --version 2.0.0-beta-0001`
+public class CalculatorTests
+{
+    public void ShouldAdd()
+    {
+        var calculator = new Calculator();
+        calculator.Add(2, 3).ShouldBe(5);
+    }
 
-To install the `dotnet fixie` command, add the following package to your test assembly:
+    public void ShouldSubtract()
+    {
+        var calculator = new Calculator();
+        calculator.Subtract(5, 3).ShouldBe(2);
+    }
+}
+```
 
-`dotnet add package Fixie.Console --version 2.0.0-beta-0001`
+To run your tests from the command line, navigate into the test project folder and execute `dotnet fixie`:
 
-From within a test project folder,
+```ps1
+$ cd Example.Tests
+$ dotnet fixie
 
-`dotnet fixie --configuration $configuration --no-build`
+Running Example.Tests (netcoreapp2.0)
+
+2 passed, took 0.02 seconds
+
+Running Example.Tests (net471)
+
+2 passed, took 0.01 seconds
+```
+
+To run your tests from inside Visual Studio, open Test Explorer (`Test` \ `Windows` \ `Test Explorer`). Rebuild your solution and click `Run All` to get started.
+
+## The Test Assembly Lifecycle
+
+.NET test frameworks have two phases: *discovery* and *execution*.
+
+In the discovery phase, the framework inspects your test project and finds all the test classes and test methods. For instance, NUnit scans for attributes like `[Test]`, xUnit scans for `[Fact]`, and Fixie scans for the test class naming convention seen above. The discovery phase may happen all on its own, such as when Visual Studio needs to find out the full list of available tests to display within Test Explorer.
+
+In the execution phase, the discovered test classes are instantiated, the discovered test methods are invoked, and their results are tallied and reported.
+
+Each discovered test method name is a `Test`. When such a test method is parameterized, that `Test` may be run multiple times. Each specific run of a `Test` is called a `Case`, and each `Case` can individually pass, fail, or be skipped.
+
+## Customizing the Discovery Phase
+
+
+## Customizing the Execution Phase
+
+
+## Putting it All Together
+
+Imagine you start testing a new system and you occasionally find that the test methods in your test class all share a few setup steps. You might factor that code into the test class constructor, allowing each test method to focus on the individual scenario at hand.
+
+That's great, until you begin to test a feature that exposes `async` methods. Test methods can be `async`, but C# constructors cannot. It might seem that you're stuck with leaving out the test class constructor, and repeating the `async` setup steps within each test method.
+
+Instead, we can take over both the discovery and execution phases in order to describe a synchronous-or-asynchronous test setup convention:
+
+```cs
+using System;
+using System.Linq;
+using System.Reflection;
+using Fixie;
+
+public class TestingConvention : Discovery, Execution
+{
+    public TestingConvention()
+    {
+        Methods
+            .Where(x => x.Name != "SetUp");
+    }
+
+    public void Execute(TestClass testClass)
+    {
+        testClass.RunCases(@case =>
+        {
+            var instance = testClass.Construct();
+
+            SetUp(instance);
+
+            @case.Execute(instance);
+        });
+    }
+
+    static void SetUp(object instance)
+    {
+        var query = instance.GetType()
+            .GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
+            .Where(x => x.Name == "SetUp");
+
+        foreach (var q in query)
+            q.Execute(instance);
+    }
+}
+```
+
+Here, we customize the discovery phase so that if a method appears in a test class but is named "SetUp", Fixie will not be consider it to be a test method. `SetUp()`, if present, will no longer be invoked by the test runner during the test class lifecycle.
+
+Next, we customize the execution phase so that *we* will invoke `SetUp()` ourselves, exactly when we want to: right after test class instantiation, right before a test case is executed.
+
+The final call to the `MethodInfo.Execute(object instance, params object[] arguments)` helper method works whether or not a test class's optional `SetUp()` method is `async`, ensuring the task is properly awaited.
+
+With this convention, we can write test classes in a few ways:
+
+1. A test class could have no `SetUp()` method and will run just like the default behavior.
+2. A test class could have a synchronous `public void SetUp()`, and it will be invoked right before each test case.
+3. A test class could have an asynchronous `public async Task SetUp()`, and it will be invoked and awaited right before each test case.
+
+## Integrations
+
+1. TeamCity - When `dotnet fixie` runs under TeamCity, results are reported automatically.
+2. AppVeyor - When `dotnet fixie` runs under AppVeyor, results are reported automatically.
+3. For other Continuous Integration systems, you can enable XML reporting using the xUnit 2 format as a fallback, though you may find the console logging capture sufficient instead.
+4. Visual Studio Test Explorer - See details below.
+5. TestDriven.NET - The TestDriven.NET plugin itself does not yet support .NET Core runs, and it does not work for test projects that have multiple `<TargetFrameworks>`. Instead, it can only be expected to work if you have a single netXX framework listed in the *singular* `<TargetFramework>` tag.
+
+## Visual Studio's Test Adapter
+
+Unlike other test frameworks, **do not reference Microsoft.NET.Test.Sdk** for Test Explorer support. Instead, simply reference the Fixie package.
+
+If Test Explorer appears blank, rebuild your solution or click `Run All` to initiate the discovery phase. If the Visual Studio status bar reports an unexpected error, see the Output pane and select "Tests" from the drop down menu for diagnostic information.
+
+As with any .NET test framework, a long-standing Test Explorer bug allows Test Explorer to stop functioning due to an invalid test runner cache folder maintained by Test Explorer. Before filing a bug report against Fixie, please shut down all instances of Visual Studio, delete the contents of %TEMP%\VisualStudioTestExplorerExtensions, open the solution, rebuild, and try again. If it works at that point, please file a bug with the VSTest team instead.
+
+Test Explorer includes a bitness setting, seen at `Test` \ `Test Settings` \ `Default Processor Architecture`. With MSTest and xUnit, you may have to change this setting in order for 64-bit-only and 32-bit-only test projects to be discovered and executed. **This setting is irrelevant to Fixie test projects, and can be ignored.** Fixie will run any mix of project bitness you happen to have in your solution, regardless of this setting.
+
+## Command Line Arguments
+
+```bash
+Usage: dotnet fixie [options] [-- [custom arguments]...]
+
+
+    --configuration name
+        The configuration under which to build. When this option
+        is omitted, the default configuration is `Debug`.
+
+    --no-build
+        Skip building the test project prior to running it.
+
+    --framework name
+        Only run test assemblies targeting a specific framework.
+
+    --report path
+        Write test results to the specified path, using the
+        xUnit XML format.
+
+    --team-city <on|off>
+        When this option is omitted, the runner detects the need
+        for TeamCity-formatted console output. Use this option
+        to force TeamCity output on or off.
+
+    --");
+        Signifies the end of built-in arguments and the beginning
+        of custom arguments.
+
+    custom arguments
+        Arbitrary arguments made available to custom discovery/execution classes.
+```
+
+## Custom Command Line Arguments
+
+A discovery or execution customization class can access arbitrary command line arguments. Any command line line arguments which appear after the special `--` separator argument will be model-bound to your constructor arguments.
+
+For instance, let's say you want to mark some of your tests as being in special categories, such as those which take a long time to run, or those which perform full integration tests with less-than-reliable systems. You'd like these to run only when you explicitly ask for them. First, define a few attributes:
+
+```cs
+
+using System;
+
+[AttributeUsage(AttributeTargets.Method, Inherited = false)]
+public abstract class Category : Attribute
+{
+    public string Name => GetType().Name;
+}
+
+[AttributeUsage(AttributeTargets.Method, Inherited = false)]
+public class LongRunning : Category { }
+
+[AttributeUsage(AttributeTargets.Method, Inherited = false)]
+public class Integration : Category { }
+
+```
+Next, our testing convention accepts an optional array of category names in its constructor, and uses them to customize the discovery phase: *a method with one of these attributes isn't a test method unless the user asked for it to run*.
+
+```cs
+public class TestingConvention : Discovery
+{
+    public TestingConvention(string[] include)
+    {
+        Methods
+            .Where(x => MethodHasAnyDesiredCategory(x, inclue));
+    }
+
+    static bool MethodShouldRun(MethodInfo method, string[] include)
+    {
+        var categories = method.GetCustomAttributes<Category>().ToArray();
+
+        if (categories.Length == 0)
+            return true;
+
+        return categories.Any(category => include.Contains(category.Name));
+    }
+}
+```
+
+Armed with this testing convention, test methods can be marked with these optional categories:
+
+using Fixie.Integration;
+using Shouldly;
+
+public class ExampleTests
+{
+    [LongRunning]
+    public void GetNextChessMove()
+    {
+        //A long-running test.
+    }
+
+    [Integration]
+    public void IntegrateWithUnreliableService()
+    {
+        //An integration test more likely to pass meaningfully during a CI build.
+    }
+
+    public void AlwaysRuns()
+    {
+        //A test that always runs.
+    }
+}
+```
+Lastly, we can optionally include categories at the command line:
+
+```bash
+dotnet fixie --configuration Debug -- --include LongRunning --include Integration
+```
+
+At runtime, the values after `--` are bound to the `TestingConvention` constructor parameters by naming convention and type hints: `new string[] { "LongRunning", "Integration" }`. Most arguments will naturally appear as `--name value` pairs. However, if a constructor argument is a `bool`, then you can avoid an explicit value and simply include the `--name` to signify `true`.
+
+## F# Support
+
+Installation and usage within an F# test project is essentially the same as for C#, though F#'s inherent brevity for all-static *modules* allows for extra-clean test files:
+
+```xml
+<!-- Example.Tests.fsproj -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Fixie" Version="2.0.0-rc-0001" />
+    <PackageReference Include="Shouldly" Version="2.8.3" />
+    <DotNetCliToolReference Include="Fixie.Console" Version="2.0.0-rc-0001" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="CalculatorTests.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Fixie.Integration\Fixie.Integration.csproj" />
+  </ItemGroup>
+
+</Project>
+```
+
+```fs
+module FSharp.Tests.CalculatorTests
+
+open Fixie.Integration
+open Shouldly
+
+let ShouldAdd() =
+    let calculator = new Calculator()
+    calculator.Add(2, 3).ShouldBe(5)
+
+let ShouldSubtract() =
+    let calculator = new Calculator()
+    calculator.Subtract(5, 3).ShouldBe(2)
+```
+
+## Differences from xUnit
+
+* 100% control over test class discovery and execution behavior. A single testing convention class informs your team of how tests run in each project. Your test classes can have as much brevity or ceremony as you like.
+* A simpler default for discovery and execution. You can't forget to put a `[Fact]` on your test method.
+* Simpler support for `async` setup and teardown.
+* xUnit's usage of the Microsoft.NET.Test.Sdk NuGet package has several direct and indirect consequences:
+  * Like MSTest, xUnit cannot run a mix of 64- and 32-bit test projects in Test Explorer at the same time. You can silently miss out on running all your tests.
+  * An xUnit F# test project requires the manual addition of an *empty* `[<EntryPoint>]` `main` function in order to compile.
+  * This NuGet dependency forces xUnit to continue to deal with AppDomains on .NET Framework test projects. Fixie has instead embraced NetStandard in which there is no such thing as AppDomains.
+  * This NuGet dependency forces xUnit to perform more involved assembly loading steps for .NET Core test projects, whereas Fixie test projects naturally load assemblies just as any console application would.
