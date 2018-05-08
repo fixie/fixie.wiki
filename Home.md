@@ -2,18 +2,6 @@
 
 ## Branches
 
-The *master* branch represents the 2.x breaking changes as we approach a 2.0 release.
-
-## Feature Requests
-
-When considering which Issues, Pull Requests, and feature requests will be *in* or *out*, we'll need to consider the following questions, which align with the project's goals:
-
-* Does the feature encourage end users to use idiomatic C#?
-* Is the feature easy to explain?
-* Would the most active projects that use Fixie bother to use it?
-* Does it push people toward the pit of success, or does it instead lead them into making easy mistakes?
-* Can we realistically take on and maintain the new feature **forever and ever**?
-
 ## Fixie 2.x's .NET Core Support
 
 Prerelease version 2.0.0-beta-0001 is ready for early adopters to experiment with.
