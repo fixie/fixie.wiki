@@ -244,7 +244,7 @@ class DefaultExecution : Execution
 }
 ```
 
-By defining your own Execution, you control every aspect of the test class lifecycle: construction frequency, what steps to take before and after each test class, and what steps to take before and after each test case.
+By defining your own Execution, you control every aspect of the test class lifecycle: how to construct the test class (you might have some opinion about the meaning of test class constructor arguments), construction frequency, what steps to take before and after each test class, and what steps to take before and after each test case.
 
 ## Putting it All Together
 
