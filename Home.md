@@ -162,21 +162,25 @@ public class CalculatorTester
 
 By default, the test class execution phase performs the following steps for each discovered test class:
 
-> For each test method in the test class:
->     Construct the test class using its default constructor.
->     Invoke the test method.
->     Dispose of the test class instance, if it is `IDisposable`.
+```
+For each test method in the test class:
+    Construct the test class using its default constructor.
+    Invoke the test method.
+    Dispose of the test class instance, if it is `IDisposable`.
+```
 
 In other words, your test classes are constructed frequently, like xUnit, meaning that you can use the constructor and `Dispose()` methods for test setup and test teardown.
 
 However, if you don't want to use this default test class lifecycle, you can define your own. For example, say you wish to instead have the *infrequent* test class construction familiar to NUnit users:
 
-> Construct the test class using its default constructor.
-> For each test method in the test class:
->     Invoke the test method.
-> Dispose of the test class instance, if it is `IDisposable`.
+```
+Construct the test class using its default constructor.
+For each test method in the test class:
+    Invoke the test method.
+Dispose of the test class instance, if it is `IDisposable`.
+```
 
-To define such a test class lifecycle, customize the execution phase:
+To customize the test execution phase, place a subclass of `Execution` in your test project.
 
 ```cs
 public class TestingConvention : Execution
