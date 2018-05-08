@@ -310,13 +310,13 @@ let ShouldSubtract() =
     calculator.Subtract(5, 3).ShouldBe(2)
 ```
 
-## Differences from xUnit
+## Differences From Other .NET Test Frameworks
 
 * 100% control over test class discovery and execution behavior. A single testing convention class informs your team of how tests run in each project. Your test classes can have as much brevity or ceremony as you like.
-* A simpler default for discovery and execution. You can't forget to put a `[Fact]` on your test method.
+* A simpler default for discovery and execution. You can't forget to put a `[Test]` on your test method if there's no `[Test]` attribute to forget.
 * Simpler support for `async` setup and teardown.
-* xUnit's usage of the Microsoft.NET.Test.Sdk NuGet package has several direct and indirect consequences:
-  * Like MSTest, xUnit cannot run a mix of 64- and 32-bit test projects in Test Explorer at the same time. You can silently miss out on running all your tests.
-  * An xUnit F# test project requires the manual addition of an *empty* `[<EntryPoint>]` `main` function in order to compile.
-  * This NuGet dependency forces xUnit to continue to deal with AppDomains on .NET Framework test projects. Fixie has instead embraced NetStandard in which there is no such thing as AppDomains.
+* Other test frameworks' usage of the Microsoft.NET.Test.Sdk NuGet package has several direct and indirect consequences. Such test frameworks
+  * They take part in Test Explorer's 64- vs 32-bit setting, so you cannot run a mix of both kinds of test projects in Test Explorer at the same time. You could silently miss out on running all your tests.
+  * For F# test projects, other frameworks require the manual addition of an *empty* `[<EntryPoint>]` `main` function in order to compile.
+  * This NuGet dependency forces other frameworks to continue to deal with AppDomains on .NET Framework test projects. Fixie has instead embraced .NET Standard throughout, in which there is no such thing as AppDomains.
   * This NuGet dependency forces xUnit to perform more involved assembly loading steps for .NET Core test projects, whereas Fixie test projects naturally load assemblies just as any console application would.
