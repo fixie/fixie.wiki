@@ -73,6 +73,90 @@ Each discovered test method name is a `Test`. When such a test method is paramet
 
 ## Customizing the Discovery Phase
 
+To customize the test discovery phase, place a subclass of `Discovery` in your test project. From the constructor, you can customize the discovery phase's behavior for discovery test classes, test methods in those classes, and input parameters for parameterized test methods.
+
+For example, say you wish to mark test classes with a `[TestClass]` attribute instead of the default "*Tests" naming convention, and you wish to mark test methods with a `[Test]` attribute instead of the default inclusion of all public methods. Additionally, you'd like to allow for parameterized tests by placing `[Input(1, "B", 3.0)]` attributes on a test method. Begin by defining those attributes:
+
+```cs
+
+[AttributeUsage(AttributeTargets.Class)]
+public class TestClass : Attribute { }
+
+[AttributeUsage(AttributeTargets.Method)]
+public class Test : Attribute { }
+
+[AttributeUsage(AttributeTargets.Method, AllowMultiple = true)]
+public class Input : Attribute
+{
+    public Input(params object[] parameters)
+    {
+        Parameters = parameters;
+    }
+
+    public object[] Parameters { get; }
+}
+```
+
+Next, customize the discovery phase:
+
+```cs
+public class TestingConvention : Discovery
+{
+    public TestingConvention()
+    {
+        Classes
+            .Where(x => x.Has<TestFixture>());
+
+        Methods
+            .Where(x => x.Has<Test>());
+
+        Parameters
+            .Add<InputParameterSource>();
+}
+
+public class InputParameterSource : ParameterSource
+{
+    public IEnumerable<object[]> GetParameters(MethodInfo method)
+    {
+        var inputAttributes = method.GetCustomAttributes<InputAttribute>().ToArray();
+
+        foreach (var input in inputAttributes)
+            yield return input.Parameters;
+    }
+}
+```
+
+Lastly, write test classes which use your new testing convention:
+
+```cs
+[TestClass]
+public class CalculatorTester
+{
+    public void NotATest()
+    {
+        //This is no longer treated as a test, because it lacks the [Test] attribute.
+    }
+
+    [Test]
+    public void ShouldAdd()
+    {
+        var calculator = new Calculator();
+        calculator.Add(2, 3).ShouldBe(5);
+    }
+
+    [Test]
+    [Input(5, 3, 2)]
+    [Input(8, 5, 30)]
+    public void ShouldSubtract(int x, int y, int expectedDifference)
+    {
+        //This Test is invoked twice, once for each [Input(...)],
+        //resulting in two Cases, the first of which passes and the
+        //second of which fails.
+        var calculator = new Calculator();
+        calculator.Subtract(x, y).ShouldBe(expectedDifferece);
+    }
+}
+```
 
 ## Customizing the Execution Phase
 
