@@ -474,6 +474,7 @@ let ShouldSubtract() =
 * 100% control over test class discovery and execution behavior. A single testing convention class informs your team of how tests run in each project. Your test classes can have as much brevity or ceremony as you like.
 * A simpler default for discovery and execution. You can't forget to put a `[Test]` on your test method if there's no `[Test]` attribute to forget.
 * Simpler support for `async` setup and teardown.
+* The Test Explorer UI remains stable even in the face of unpredictable inputs for parameterized tests. [Contrast with xUnit Theory stability](https://xunit.github.io/faq/theory-data-stability-in-vs.html).
 * Other test frameworks' usage of the Microsoft.NET.Test.Sdk NuGet package has several direct and indirect consequences:
   * They take part in Test Explorer's 64- vs 32-bit setting, so you cannot run a mix of both kinds of test projects in Test Explorer at the same time. You could silently miss out on running all your tests.
   * For F# test projects, other frameworks require the manual addition of an *empty* `[<EntryPoint>]` `main` function in order to compile.
