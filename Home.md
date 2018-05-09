@@ -429,3 +429,8 @@ dotnet fixie --configuration Release -- --include LongRunning --include Integrat
 ```
 
 At runtime, the values after `--` are bound to the `TestingConvention` constructor parameters by naming convention and type hints: `new string[] { "LongRunning", "Integration" }`. Most arguments will naturally appear as `--name value` pairs. However, if a constructor argument is a `bool`, then you can avoid an explicit value and simply include the `--name` to signify `true`.
+
+# Find Out More
+
+1. [[F# Support|F#-Support]]
+1. [[Comparison to Other .NET Test Frameworks|Comparison-to-Other-.NET-Test-Frameworks|]]
