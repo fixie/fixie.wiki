@@ -345,11 +345,6 @@ Usage: dotnet fixie [options] [-- [custom arguments]...]
         Write test results to the specified path, using the
         xUnit XML format.
 
-    --team-city <on|off>
-        When this option is omitted, the runner detects the need
-        for TeamCity-formatted console output. Use this option
-        to force TeamCity output on or off.
-
     --
         Signifies the end of built-in arguments and the beginning
         of custom arguments.
