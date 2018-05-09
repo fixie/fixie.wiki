@@ -307,38 +307,11 @@ With this convention, we can write test classes in a few ways:
 2. A test class could have a synchronous `public void SetUp()`, and it will be invoked right before each test case.
 3. A test class could have an asynchronous `public async Task SetUp()`, and it will be invoked and awaited right before each test case.
 
-## Command Line Arguments
-
-```
-Usage: dotnet fixie [options] [-- [custom arguments]...]
-
-
-    --configuration name
-        The configuration under which to build. When this option
-        is omitted, the default configuration is `Debug`.
-
-    --no-build
-        Skip building the test project prior to running it.
-
-    --framework name
-        Only run test assemblies targeting a specific framework.
-
-    --report path
-        Write test results to the specified path, using the
-        xUnit XML format.
-
-    --
-        Signifies the end of built-in arguments and the beginning
-        of custom arguments.
-
-    custom arguments
-        Arbitrary arguments made available to custom discovery/execution classes.
-```
-
 # Find Out More
 
 1. [[F# Support|F#-Support]]
-1. [[Comparison to Other .NET Test Frameworks|Comparison-to-Other-.NET-Test-Frameworks|]]
+1. [[Command Line Arguments|Command-Line-Arguments]]
 1. [[Custom Command Line Arguments|Custom-Command-Line-Arguments]]
 1. [[Test Runner Integrations|Test Runner Integrations]]
 1. [[Visual Studio Test Explorer|Visual Studio Test Explorer]]
+1. [[Comparison to Other .NET Test Frameworks|Comparison-to-Other-.NET-Test-Frameworks|]]
