@@ -22,7 +22,7 @@ Installation and usage within an F# test project is essentially the same as for 
 ```
 
 ```fs
-module FSharp.Tests.CalculatorTests
+module Example.Tests.CalculatorTests
 
 open Shouldly
 
