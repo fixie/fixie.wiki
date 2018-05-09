@@ -309,9 +309,9 @@ With this convention, we can write test classes in a few ways:
 
 # Find Out More
 
-1. [[F# Support|F#-Support]]
 1. [[Command Line Arguments|Command-Line-Arguments]]
 1. [[Custom Command Line Arguments|Custom-Command-Line-Arguments]]
 1. [[Test Runner Integrations|Test Runner Integrations]]
 1. [[Visual Studio Test Explorer|Visual Studio Test Explorer]]
+1. [[F# Support|F#-Support]]
 1. [[Comparison to Other .NET Test Frameworks|Comparison-to-Other-.NET-Test-Frameworks|]]
