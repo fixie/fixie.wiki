@@ -1,8 +1,19 @@
-# Fixie: Modern Testing for .NET
+* [Quick Start](#quick-start)
+* [Customizing the Test Assembly Lifecycle](#Customizing-the-Test-Assembly-Lifecycle)
+  * [Customizing the Discovery Phase](#Customizing-the-Discovery-Phase)
+  * [Customizing the Execution Phase](#Customizing-the-Execution-Phase)
+  * [Putting it all Together](#Putting it all Together)
+* Other Topics
+  * [[Command Line Arguments|Command-Line-Arguments]]
+  * [[Custom Command Line Arguments|Custom-Command-Line-Arguments]]
+  * [[Test Runner Integrations|Test Runner Integrations]]
+  * [[Visual Studio Test Explorer|Visual Studio Test Explorer]]
+  * [[F# Support|F#-Support]]
+  * [[Comparison to Other .NET Test Frameworks|Comparison-to-Other-.NET-Test-Frameworks|]]
+
+# Quick Start
 
 Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis on low-ceremony defaults and flexible customization.
-
-## Quick Start
 
 Add a test project to your solution. Target `net452` or higher, `netcoreapp2.0` or higher, or a combination. Reference the [Fixie](https://www.nuget.org/packages/Fixie/) and [Fixie.Console](https://www.nuget.org/packages/Fixie.Console/) NuGet packages. Install a third-party assertion library such as [Shouldly](https://nuget.org/packages/Shouldly/). Unlike MSTest and xUnit, **do not reference Microsoft.NET.Test.Sdk**.
 
@@ -61,7 +72,7 @@ Running Example.Tests (net471)
 
 To run your tests from inside Visual Studio, open Test Explorer (`Test` \ `Windows` \ `Test Explorer`). Rebuild your solution and click `Run All` to get started.
 
-## The Test Assembly Lifecycle
+# Customizing the Test Assembly Lifecycle
 
 .NET test frameworks have two phases: *discovery* and *execution*.
 
@@ -249,7 +260,7 @@ class DefaultExecution : Execution
 
 By defining your own Execution, you control every aspect of the test class lifecycle: how to construct the test class (you might have some opinion about the meaning of test class constructor arguments), construction frequency, what steps to take before and after each test class, and what steps to take before and after each test case.
 
-## Putting it All Together
+## Putting it all Together
 
 Imagine you start testing a new system and you occasionally find that the test methods in your test class all share a few setup steps. You might factor that code into the test class constructor, allowing each test method to focus on the individual scenario at hand.
 
@@ -306,12 +317,3 @@ With this convention, we can write test classes in a few ways:
 1. A test class could have no `SetUp()` method and will run just like the default behavior.
 2. A test class could have a synchronous `public void SetUp()`, and it will be invoked right before each test case.
 3. A test class could have an asynchronous `public async Task SetUp()`, and it will be invoked and awaited right before each test case.
-
-# Find Out More
-
-1. [[Command Line Arguments|Command-Line-Arguments]]
-1. [[Custom Command Line Arguments|Custom-Command-Line-Arguments]]
-1. [[Test Runner Integrations|Test Runner Integrations]]
-1. [[Visual Studio Test Explorer|Visual Studio Test Explorer]]
-1. [[F# Support|F#-Support]]
-1. [[Comparison to Other .NET Test Frameworks|Comparison-to-Other-.NET-Test-Frameworks|]]
