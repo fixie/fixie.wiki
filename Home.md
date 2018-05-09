@@ -1,3 +1,5 @@
+# Fixie: Modern Testing for .NET
+
 Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis on low-ceremony defaults and flexible customization.
 
 ## Quick Start
