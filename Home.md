@@ -2,7 +2,7 @@
 * [Customizing the Test Assembly Lifecycle](#Customizing-the-Test-Assembly-Lifecycle)
   * [Customizing the Discovery Phase](#Customizing-the-Discovery-Phase)
   * [Customizing the Execution Phase](#Customizing-the-Execution-Phase)
-  * [Putting it all Together](#Putting it all Together)
+  * [Putting it all Together](#Putting-it-all-Together)
 * Other Topics
   * [[Command Line Arguments|Command-Line-Arguments]]
   * [[Custom Command Line Arguments|Custom-Command-Line-Arguments]]
