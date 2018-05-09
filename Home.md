@@ -296,12 +296,7 @@ public class TestingConvention : Discovery, Execution
 
     static void SetUp(object instance)
     {
-        var query = instance.GetType()
-            .GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
-            .Where(x => x.Name == "SetUp");
-
-        foreach (var q in query)
-            q.Execute(instance);
+        instance.GetType().GetMethod("SetUp")?.Execute(instance);
     }
 }
 ```
