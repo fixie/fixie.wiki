@@ -9,9 +9,9 @@ Installation and usage within an F# test project is essentially the same as for 
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Fixie" Version="2.0.0-rc-0001" />
+    <PackageReference Include="Fixie" Version="2.0.0" />
     <PackageReference Include="Shouldly" Version="2.8.3" />
-    <DotNetCliToolReference Include="Fixie.Console" Version="2.0.0-rc-0001" />
+    <DotNetCliToolReference Include="Fixie.Console" Version="2.0.0" />
   </ItemGroup>
 
   <ItemGroup>
