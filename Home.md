@@ -1,8 +1,8 @@
 * [Quick Start](#quick-start)
-* [Customizing the Test Assembly Lifecycle](#Customizing-the-Test-Assembly-Lifecycle)
-  * [Customizing the Discovery Phase](#Customizing-the-Discovery-Phase)
-  * [Customizing the Execution Phase](#Customizing-the-Execution-Phase)
-  * [Putting it all Together](#Putting-it-all-Together)
+* [Customizing the Test Assembly Lifecycle](#customizing-the-test-assembly-lifecycle)
+  * [Customizing the Discovery Phase](#customizing-the-discovery-phase)
+  * [Customizing the Execution Phase](#customizing-the-execution-phase)
+  * [Putting it all Together](#putting-it-all-together)
 * Other Topics
   * [[Command Line Arguments|Command-Line-Arguments]]
   * [[Custom Command Line Arguments|Custom-Command-Line-Arguments]]
