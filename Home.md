@@ -307,14 +307,6 @@ With this convention, we can write test classes in a few ways:
 2. A test class could have a synchronous `public void SetUp()`, and it will be invoked right before each test case.
 3. A test class could have an asynchronous `public async Task SetUp()`, and it will be invoked and awaited right before each test case.
 
-## Integrations
-
-1. TeamCity - When `dotnet fixie` runs under TeamCity, results are reported automatically.
-2. AppVeyor - When `dotnet fixie` runs under AppVeyor, results are reported automatically.
-3. For other Continuous Integration systems, you can enable XML reporting using the xUnit 2 format as a fallback, though you may find the console logging capture sufficient instead.
-4. Visual Studio Test Explorer - See details below.
-5. TestDriven.NET - The TestDriven.NET plugin itself does not yet support .NET Core runs, and it does not work for test projects that have multiple `<TargetFrameworks>`. Instead, it can only be expected to work if you have a single netXX framework listed in the *singular* `<TargetFramework>` tag.
-
 ## Command Line Arguments
 
 ```
@@ -348,3 +340,5 @@ Usage: dotnet fixie [options] [-- [custom arguments]...]
 1. [[F# Support|F#-Support]]
 1. [[Comparison to Other .NET Test Frameworks|Comparison-to-Other-.NET-Test-Frameworks|]]
 1. [[Custom Command Line Arguments|Custom-Command-Line-Arguments]]
+1. [[Test Runner Integrations|Test Runner Integrations]]
+1. [[Visual Studio Test Explorer|Visual Studio Test Explorer]]
