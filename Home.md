@@ -165,7 +165,7 @@ public class CalculatorTester
         //resulting in two Cases, the first of which passes and the
         //second of which fails.
         var calculator = new Calculator();
-        calculator.Subtract(x, y).ShouldBe(expectedDifferece);
+        calculator.Subtract(x, y).ShouldBe(expectedDifference);
     }
 }
 ```
