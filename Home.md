@@ -26,9 +26,9 @@ Add a test project to your solution. Target `net452` or higher, `netcoreapp2.0` 
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Fixie" Version="2.0.4" />
+    <PackageReference Include="Fixie" Version="2.1.1" />
     <PackageReference Include="Shouldly" Version="3.0.2" />
-    <DotNetCliToolReference Include="Fixie.Console" Version="2.0.4" />
+    <DotNetCliToolReference Include="Fixie.Console" Version="2.1.1" />
   </ItemGroup>
 
 </Project>
