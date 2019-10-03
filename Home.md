@@ -22,7 +22,7 @@ Add a test project to your solution. Target `net452` or higher, `netcoreapp2.0` 
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netcoreapp2.0;net471</TargetFrameworks>
+    <TargetFrameworks>netcoreapp3.0;net471</TargetFrameworks>
   </PropertyGroup>
 
   <ItemGroup>
@@ -61,7 +61,7 @@ To run your tests from the command line, navigate into the test project folder a
 $ cd Example.Tests
 $ dotnet fixie
 
-Running Example.Tests (netcoreapp2.0)
+Running Example.Tests (netcoreapp3.0)
 
 2 passed, took 0.02 seconds
 
