@@ -2,7 +2,17 @@
 
 When `dotnet fixie` runs under Azure DevOps, results are reported to the "Tests" tab.
 
-This support requires that you enable access to DevOps' test results API. To enable that access, ensure your Pipeline script includes the `$(System.AccessToken)` variable in environment variable `SYSTEM_ACCESSTOKEN` per the [DevOps predefined variables documentation](https://docs.microsoft.com/en-us/azure/devops/pipelines/build/variables?view=azure-devops&tabs=yaml#systemaccesstoken)
+This support requires that you enable access to DevOps' test results API. To enable that access, ensure your Pipeline script includes the `$(System.AccessToken)` variable in environment variable `SYSTEM_ACCESSTOKEN` per the [DevOps predefined variables documentation](https://docs.microsoft.com/en-us/azure/devops/pipelines/build/variables?view=azure-devops&tabs=yaml#systemaccesstoken):
+
+```yaml
+pool:
+  vmImage: windows-latest
+
+steps:
+- script: build
+  env:
+    SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+```
 
 ## TeamCity
 
