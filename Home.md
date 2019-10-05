@@ -18,19 +18,26 @@ Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis 
 Add a test project to your solution. Target `net452` or higher, `netcoreapp2.0` or higher, or a combination. Reference the [Fixie](https://www.nuget.org/packages/Fixie/) and [Fixie.Console](https://www.nuget.org/packages/Fixie.Console/) NuGet packages. Install a third-party assertion library such as [Shouldly](https://nuget.org/packages/Shouldly/). Unlike MSTest and xUnit, **do not reference Microsoft.NET.Test.Sdk**.
 
 ```xml
-<!-- Example.Tests.csproj -->
-<Project Sdk="Microsoft.NET.Sdk">
+<!-- src/Directory.build.props -->
+<Project>
+    <PropertyGroup>
+        <FixieVersion>2.2.0</FixieVersion>
+        <ShouldlyVersion>3.0.2</ShouldlyVersion>
+    </PropertyGroup>
+</Project>
+```
 
+```xml
+<!-- src/Example.Tests/Example.Tests.csproj -->
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>netcoreapp3.0;net471</TargetFrameworks>
   </PropertyGroup>
-
   <ItemGroup>
-    <PackageReference Include="Fixie" Version="2.2.0" />
-    <PackageReference Include="Shouldly" Version="3.0.2" />
-    <DotNetCliToolReference Include="Fixie.Console" Version="2.2.0" />
+    <PackageReference Include="Fixie" Version="$(FixieVersion)" />
+    <PackageReference Include="Shouldly" Version="$(ShouldlyVersion)" />
+    <DotNetCliToolReference Include="Fixie.Console" Version="$(FixieVersion)" />
   </ItemGroup>
-
 </Project>
 ```
 
