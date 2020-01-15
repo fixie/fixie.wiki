@@ -41,6 +41,8 @@ Add a test project to your solution. Target `net452` or higher, `netcoreapp2.0` 
 </Project>
 ```
 
+Note you will probably have to add the Fixie.Console reference by editing the project file. Visual Studio NuGet Manager disallows referencing executables as mentioned [here](https://github.com/nil4/dotnet-transform-xdt/issues/16).
+
 Add a test class to the project. By default, a test class is any class whose name ends with Tests, and public methods in that class will be treated as tests. The test class will be instantiated once per test method, like xUnit does. These defaults can be customized, but provide a simple starting point:
 
 ```cs
