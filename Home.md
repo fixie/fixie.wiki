@@ -21,7 +21,7 @@ Add a test project to your solution. Target `net452` or higher, `netcoreapp2.0` 
 <!-- src/Directory.build.props -->
 <Project>
     <PropertyGroup>
-        <FixieVersion>2.2.0</FixieVersion>
+        <FixieVersion>2.2.1</FixieVersion>
         <ShouldlyVersion>3.0.2</ShouldlyVersion>
     </PropertyGroup>
 </Project>
