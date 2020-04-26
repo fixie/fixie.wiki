@@ -15,7 +15,7 @@
 
 Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis on low-ceremony defaults and flexible customization.
 
-Add a test project to your solution. Target `net452` or higher, `netcoreapp2.1`, `netcoreapp3.1`, or a combination. Reference the [Fixie](https://www.nuget.org/packages/Fixie/) and [Fixie.Console](https://www.nuget.org/packages/Fixie.Console/) NuGet packages. Install a third-party assertion library such as [Shouldly](https://nuget.org/packages/Shouldly/). Unlike MSTest and xUnit, **do not reference Microsoft.NET.Test.Sdk**.
+Add a test project to your solution. Target `net452` or higher, `netcoreapp2.1`, `netcoreapp3.1`, or a combination. Reference the [Fixie](https://www.nuget.org/packages/Fixie/) and [Fixie.Console](https://www.nuget.org/packages/Fixie.Console/) NuGet packages. Install a third-party assertion library such as [Shouldly](https://nuget.org/packages/Shouldly/). Unlike MSTest and xUnit, **you do not need to reference Microsoft.NET.Test.Sdk yourself**.
 
 ```xml
 <!-- src/Directory.build.props -->
