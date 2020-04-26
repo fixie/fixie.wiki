@@ -70,7 +70,7 @@ To run your tests from the command line, navigate into the test project folder a
 $ cd Example.Tests
 $ dotnet fixie
 
-Running Example.Tests (netcoreapp3.0)
+Running Example.Tests (netcoreapp3.1)
 
 2 passed, took 0.02 seconds
 
