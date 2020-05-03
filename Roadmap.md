@@ -20,6 +20,8 @@ It's not sufficient to run Fixie's build and see that all of its self-tests pass
 
 The vast majority of the maintenance effort from 2018 to early 2020 has been keeping up with the high rate of change along these dimensions.
 
+Additionally, in the .NET Core 3 time frame, there are new pressures which make it difficult to realistically support .NET Core 3 at the same time as anything that came before it. For instance, there is [a sharp divide in support for custom `dotnet` tools](https://github.com/dotnet/announcements/issues/107) pre- and post- .NET Core 3. Additionally, C# 8 features are only officially supported for .NET Core 3 and beyond.
+
 ### Reach as a Migration Tool
 
 To be clear, that stability effort has been important and well worth it. Since .NET Core has been developed in the open, we've needed to deal with its natural course-corrections, but this also means that we never had to face a one-time all-or-nothing migration barrier. 
