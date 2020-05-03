@@ -3,9 +3,9 @@ The v1 release of the Fixie test framework was a "Minimum Viable Product": a sim
 
 ## Fixie v2: Reach
 
-Then .NET Core happened. Fixie v2 was all about getting the system to function and survive, at all, in the new world while remaining compatible with the tried and true .NET Framework. Even "minor" releases of Visual Studio involved major surprises for building and test-running for both Framework and Core consumers. Despite all the activity, for a long time we had no clear reason to believe that .NET Core would even be *viable* in the long run, so a strict abandonment of the Framework for Core would have been extremely risky. 
+Then .NET Core arrived. Fixie v2 was all about getting the system to function and survive in the new world while remaining compatible with the tried and true .NET Framework. Even "minor" releases of Visual Studio involved major surprises for building and test-running for both Framework and Core consumers. For a long time, it wasn't clear whether Framework and Core would both continue into the future, or whether one would win out. A strict abandonment of the Framework for Core would have been extremely risky. 
 
-Once the dust settled, and it became more and more clear that .NET Core was a Thing that would continue to exist, the rest of the v2 line of development became one of stability and *reach*: support of the existing design for *everyone* across .NET Framework versions, .NET Core versions, and Visual Studio versions, despite the daunting matrix of challenges introduced by those 3 dimensions.
+Once the dust settled, and it became more and more clear that .NET Core was here to stay, the rest of the v2 line of development became one of stability and *reach*: support of the existing design for *everyone* across .NET Framework versions, .NET Core versions, and Visual Studio versions, despite the daunting matrix of challenges introduced by those 3 dimensions.
 
 ### Challenges
 
@@ -22,7 +22,9 @@ The vast majority of the maintenance effort from 2018 to early 2020 has been kee
 
 ### Reach as a Migration Tool
 
-To be clear, that stability effort has been important and well worth it. It's important to note, though, we didn't pursue *reach* just out of some lofty ideal of working everywhere. Once it became clear that .NET Core was here to stay, and that the .NET Framework was being actively left behind by Microsoft, Fixie's *reach* goal continued only in service of a specific purpose: to enable end users to successfully migrate away from the .NET Framework.
+To be clear, that stability effort has been important and well worth it. Since .NET Core has been developed in the open, we've needed to deal with its natural course-corrections, but this also means that we never had to face a one-time all-or-nothing migration barrier. 
+
+It's important to note, though, we didn't pursue *reach* just out of some lofty ideal of working everywhere. Once it became clear that .NET Core was here to stay, and that the .NET Framework was being actively left behind by Microsoft, Fixie's *reach* goal continued only in service of a specific purpose: to enable end users to successfully migrate away from the .NET Framework.
 
 A team actively working on a .NET Framework application, eventually seeing the writing on the wall, has to start thinking about migration to .NET Core and ultimately to .NET 5. The last thing that team wants to do is introduce risk in all of their tests by porting to some other test framework in the middle of all their other migration work. Since Fixie v2 provides reach, that team can revise their app first while leaving their tests alone. Then they can pivot all their code to build for .NET Core, again leaving their tests alone. Then when they are 100% .NET Core, they can take a deep breath before diving into all the new things that .NET 5 and C# 8 development enables.
 
@@ -36,7 +38,7 @@ Early goals for v3 development, subject to change:
 
 * Compile with Nullable Reference Types enabled, with zero warnings. In addition to improving Fixie's own design, this provides the compiler with additional nullability hints for consumers using Fixie's types and methods.
 * Embrace async including modern types like IAsyncEnumerable and ValueTask
-* Revises `dotnet fixie` from the deprecated `DotNetCliToolReference` style of tool to the modern "Local Tool" alternative.
+* Revise `dotnet fixie` from the deprecated `DotNetCliToolReference` style of tool to the modern "Local Tool" alternative.
 * Modern packaging: `dontet pack` from *.csproj* rather than manual *.nuspec*, SourceLink, deterministic builds.
 * Official cross-platform support for Windows, macOS, and Linux developers.
 
