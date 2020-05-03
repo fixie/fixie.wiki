@@ -28,11 +28,11 @@ It's important to note, though, we didn't pursue *reach* just out of some lofty 
 
 A team actively working on a .NET Framework application, eventually seeing the writing on the wall, has to start thinking about migration to .NET Core and ultimately to .NET 5. The last thing that team wants to do is introduce risk in all of their tests by porting to some other test framework in the middle of all their other migration work. Since Fixie v2 provides reach, that team can revise their app first while leaving their tests alone. Then they can pivot all their code to build for .NET Core, again leaving their tests alone. Then when they are 100% .NET Core, they can take a deep breath before diving into all the new things that .NET 5 and C# 8 development enables.
 
-Fixie v2's *reach* enables teams to migrate to the .NET 5 world with as little pain as possible. It's a rope bridge across a mile wide chasm. Once you're on the other side, you could set that rope bridge on fire. It's served it's purpose.
+Fixie v2's *reach* enables teams to migrate to the .NET 5 world with as little pain as possible. It's a rope bridge across a mile wide chasm. Once you're on the other side, you can set that rope bridge on fire, because it has served it's purpose.
 
-## Fixie v3: Modern Testing for .NET 5+
+## Fixie v3: Modern Testing for .NET 5
 
-And so, as we begin development of Fixie v3, step one is to [remove all support for deprecated frameworks](https://github.com/fixie/fixie/pull/212), exclusively targeting netcoreapp3.1. As soon as practical, it will begin to cross target with .NET 5.
+And so, as we begin development of Fixie v3, step one is to [remove all support for deprecated frameworks](https://github.com/fixie/fixie/pull/212), exclusively targeting netcoreapp3.1. As soon as practical, it will begin to cross target with .NET 5. Depending on the pace of development, it may only target .NET 5 once it leaves beta.
 
 Early goals for v3 development, subject to change:
 
