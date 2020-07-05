@@ -43,5 +43,5 @@ Early goals for v3 development, subject to change:
 * Revise `dotnet fixie` from the deprecated `DotNetCliToolReference` style of tool to the modern "Local Tool" alternative.
 * Modern packaging: `dontet pack` from *.csproj* rather than manual *.nuspec*, SourceLink, deterministic builds.
 * Official cross-platform support for Windows, macOS, and Linux developers.
-* Replacing the home-grown command line argument parser/binder with guidance on alternatives like `IOptions<T>`.
+* JetBrains IDE support for R# / Rider with a `dotnet test` bridge.
 
