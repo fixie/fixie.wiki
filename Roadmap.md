@@ -44,4 +44,5 @@ Early goals for v3 development, subject to change:
 * Modern packaging: `dontet pack` from *.csproj* rather than manual *.nuspec*, SourceLink, deterministic builds.
 * Official cross-platform support for Windows, macOS, and Linux developers.
 * JetBrains IDE support for R# / Rider with a `dotnet test` bridge.
+* VS Code support, at least in the form of custom task guidance and problem matching.
 
