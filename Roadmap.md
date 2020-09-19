@@ -42,7 +42,7 @@ Early goals for v3 development, subject to change:
 * Revise `dotnet fixie` from the deprecated `DotNetCliToolReference` style of tool to the modern "Local Tool" alternative. ✔
 * Official cross-platform support for Windows, macOS, and Linux developers. ✔
 * Simplified customization of the test discovery and execution phases. ✔
-* Custom report hooks, and the deprecation of XML reports. ✔
+* Custom report hooks, and the deprecation of XML reports.
 * Embrace async including modern types like IAsyncEnumerable and ValueTask
 * Modern packaging: `dontet pack` from *.csproj* rather than manual *.nuspec*, SourceLink, deterministic builds.
 * VS Code support, at least in the form of custom task guidance and problem matching.
