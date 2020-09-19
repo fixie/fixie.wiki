@@ -3,11 +3,10 @@
   * [Customizing the Discovery Phase](#customizing-the-discovery-phase)
   * [Customizing the Execution Phase](#customizing-the-execution-phase)
   * [Putting it all Together](#putting-it-all-together)
-* Other Topics
-  * [Command Line Arguments](#command-line-arguments)
-  * [Test Runner Integrations](#test-runner-integrations)
-  * [F# Support](#f-support)
-  * [[Roadmap]]
+* [Command Line Arguments](#command-line-arguments)
+* [Test Runner Integrations](#test-runner-integrations)
+* [F# Support](#f-support)
+* [[Roadmap]]
 
 # Quick Start
 
