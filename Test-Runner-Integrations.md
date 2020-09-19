@@ -34,10 +34,6 @@ When `dotnet fixie` runs under AppVeyor, results are reported automatically.
 
 For other Continuous Integration systems, you can enable XML reporting using the xUnit 2 format as a fallback, though you may find the console logging capture sufficient instead.
 
-## Visual Studio Test Explorer
-
-See [[Visual Studio Test Explorer|Visual Studio Test Explorer]].
-
 ## TestDriven.NET
 
 The TestDriven.NET plugin itself does not yet support .NET Core runs, and it does not work for test projects that have multiple `<TargetFrameworks>`. Instead, it can only be expected to work if you have a single netXX framework listed in the *singular* `<TargetFramework>` tag.
