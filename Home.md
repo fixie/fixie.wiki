@@ -9,7 +9,6 @@
   * [[Test Runner Integrations|Test Runner Integrations]]
   * [[Visual Studio Test Explorer|Visual Studio Test Explorer]]
   * [[F# Support|F#-Support]]
-  * [[Comparison to Other .NET Test Frameworks|Comparison-to-Other-.NET-Test-Frameworks|]]
   * [[Roadmap]]
 
 # Quick Start
