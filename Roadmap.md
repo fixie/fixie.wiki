@@ -38,11 +38,13 @@ And so, as we begin development of Fixie v3, step one is to [remove all support 
 
 Early goals for v3 development, subject to change:
 
-* Compile with Nullable Reference Types enabled, with zero warnings. In addition to improving Fixie's own design, this provides the compiler with additional nullability hints for consumers using Fixie's types and methods.
+* Compile with Nullable Reference Types enabled. ✔
+* Revise `dotnet fixie` from the deprecated `DotNetCliToolReference` style of tool to the modern "Local Tool" alternative. ✔
+* Official cross-platform support for Windows, macOS, and Linux developers. ✔
+* Simplified customization of the test discovery and execution phases.  ✔
 * Embrace async including modern types like IAsyncEnumerable and ValueTask
-* Revise `dotnet fixie` from the deprecated `DotNetCliToolReference` style of tool to the modern "Local Tool" alternative.
 * Modern packaging: `dontet pack` from *.csproj* rather than manual *.nuspec*, SourceLink, deterministic builds.
-* Official cross-platform support for Windows, macOS, and Linux developers.
-* JetBrains IDE support for R# / Rider with a `dotnet test` bridge.
 * VS Code support, at least in the form of custom task guidance and problem matching.
+* JetBrains IDE support for R# / Rider with a `dotnet test` bridge.
+
 
