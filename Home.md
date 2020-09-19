@@ -5,7 +5,6 @@
   * [Putting it all Together](#putting-it-all-together)
 * Other Topics
   * [[Command Line Arguments|Command-Line-Arguments]]
-  * [[Custom Command Line Arguments|Custom-Command-Line-Arguments]]
   * [[Test Runner Integrations|Test Runner Integrations]]
   * [[Visual Studio Test Explorer|Visual Studio Test Explorer]]
   * [[F# Support|F#-Support]]
