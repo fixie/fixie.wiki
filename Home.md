@@ -6,7 +6,7 @@
 * Other Topics
   * [Command Line Arguments](#command-line-arguments)
   * [Test Runner Integrations](#test-runner-integrations)
-  * [[F# Support|F#-Support]]
+  * [F# Support](#f-support)
   * [[Roadmap]]
 
 # Quick Start
@@ -466,3 +466,42 @@ For other Continuous Integration systems, you can enable XML reporting using the
 ## TestDriven.NET
 
 The TestDriven.NET plugin itself does not yet support .NET Core runs, and it does not work for test projects that have multiple `<TargetFrameworks>`. Instead, it can only be expected to work if you have a single netXX framework listed in the *singular* `<TargetFramework>` tag.
+
+# F# Support
+
+Installation and usage within an F# test project is essentially the same as for C#, though F#'s inherent brevity for all-static *modules* allows for extra-clean test files:
+
+```xml
+<!-- Example.Tests.fsproj -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Fixie" Version="2.0.2" />
+    <PackageReference Include="Shouldly" Version="2.8.3" />
+    <DotNetCliToolReference Include="Fixie.Console" Version="2.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="CalculatorTests.fs" />
+  </ItemGroup>
+
+</Project>
+```
+
+```fs
+module Example.Tests.CalculatorTests
+
+open Shouldly
+
+let ShouldAdd() =
+    let calculator = new Calculator()
+    calculator.Add(2, 3).ShouldBe(5)
+
+let ShouldSubtract() =
+    let calculator = new Calculator()
+    calculator.Subtract(5, 3).ShouldBe(2)
+```
