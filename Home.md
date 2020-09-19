@@ -4,7 +4,14 @@
   * [Customizing the Execution Phase](#customizing-the-execution-phase)
   * [Putting it all Together](#putting-it-all-together)
 * [Command Line Arguments](#command-line-arguments)
+  * [Custom Arguments](#custom-arguments)
 * [Test Runner Integrations](#test-runner-integrations)
+  * [Visual Studio](#visual-studio)
+  * [Azure DevOps](#azure-devops)
+  * [TeamCity](#teamcity)
+  * [AppVeyor](#appveyor)
+  * [XML Reports](#xml-reports)
+  * [TestDriven.NET](#testdrivennet)
 * [F# Support](#f-support)
 * [[Roadmap]]
 
@@ -426,9 +433,9 @@ At runtime, the values after `--` are bound to the `TestingConvention` construct
 
 # Test Runner Integrations
 
-## Visual Studio Test Explorer
+## Visual Studio
 
-When a test method has multiple test cases, such as when a custom convention invokes a parameterized test method multiple times with different inputs, each individual pass or failure appears in the detail pane within Test Explorer:
+Tests are discovered and executed in Test Explorer. When a test method has multiple test cases, such as when a custom convention invokes a parameterized test method multiple times with different inputs, each individual pass or failure appears in the detail pane:
 
 ![Test Explorer](images/TestExplorer.png)
 
