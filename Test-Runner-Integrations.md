@@ -1,3 +1,9 @@
+## Visual Studio Test Explorer
+
+When a test method has multiple test cases, such as when a custom convention invokes a parameterized test method multiple times with different inputs, each individual pass or failure appears in the detail pane within Test Explorer:
+
+![Test Explorer](images/TestExplorer.png)
+
 ## Azure DevOps
 
 When `dotnet fixie` runs under Azure DevOps, results are reported to the "Tests" tab:
