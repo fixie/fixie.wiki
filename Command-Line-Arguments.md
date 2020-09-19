@@ -24,7 +24,7 @@ Usage: dotnet fixie [options] [-- [custom arguments]...]
         Arbitrary arguments made available to custom discovery/execution classes.
 ```
 
-# Custom Arguments
+## Custom Arguments
 
 A discovery or execution customization class can access arbitrary command line arguments. Any command line arguments which appear after the special `--` separator argument will be model-bound to your constructor arguments.
 
