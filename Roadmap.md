@@ -32,9 +32,9 @@ A team actively working on a .NET Framework application, eventually seeing the w
 
 Fixie v2's *reach* enables teams to migrate to the .NET 5 world with as little pain as possible. It's a rope bridge across a mile wide chasm. Once you're on the other side, you can set that rope bridge on fire, because it has served it's purpose.
 
-## Fixie v3: Modern Testing for .NET 5
+## Fixie v3: Ergonomic Testing for .NET
 
-And so, as we begin development of Fixie v3, step one is to [remove all support for deprecated frameworks](https://github.com/fixie/fixie/pull/212), exclusively targeting netcoreapp3.1. As soon as practical, it will begin to cross target with .NET 5. Depending on the pace of development, it may only target .NET 5 once it leaves beta.
+And so, as we begin development of Fixie v3, step one is to [remove all support for deprecated frameworks](https://github.com/fixie/fixie/pull/212), exclusively targeting netcoreapp3.1. As soon as practical or necessary, it will begin to cross target with .NET 5.
 
 Early goals for v3 development, subject to change:
 
@@ -42,9 +42,9 @@ Early goals for v3 development, subject to change:
 * Revise `dotnet fixie` from the deprecated `DotNetCliToolReference` style of tool to the modern "Local Tool" alternative. ✔
 * Official cross-platform support for Windows, macOS, and Linux developers. ✔
 * Simplified customization of the test discovery and execution phases. ✔
-* Custom report hooks, and the deprecation of XML reports.
-* Embrace async including modern types like IAsyncEnumerable and ValueTask
+* Embrace async including modern types like ValueTask ✔
 * Modern packaging: `dontet pack` from *.csproj* rather than manual *.nuspec*, SourceLink, deterministic builds.
+* Custom report hooks, and the deprecation of XML reports.
 * VS Code support, at least in the form of custom task guidance and problem matching.
 * JetBrains IDE support for R# / Rider with a `dotnet test` bridge.
 
