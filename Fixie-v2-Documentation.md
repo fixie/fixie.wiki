@@ -13,7 +13,6 @@
   * [XML Reports](#xml-reports)
   * [TestDriven.NET](#testdrivennet)
 * [F# Support](#f-support)
-* [[Roadmap]]
 
 # Quick Start
 
