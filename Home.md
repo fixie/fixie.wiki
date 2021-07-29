@@ -534,7 +534,7 @@ When `dotnet fixie` runs under AppVeyor, results are reported automatically.
 
 ## XML Reports
 
-For other Continuous Integration systems, you can enable XML reporting using the xUnit 2 format as a fallback. Here, we have a convention in which XML reports area generated only when running in a recognized CI system:
+For other Continuous Integration systems, you can enable XML reporting using the xUnit 2 format as a fallback. Here, we have a convention in which XML reports are generated only when running in a recognized CI system:
 
 ```cs
 class TestProject : ITestProject
