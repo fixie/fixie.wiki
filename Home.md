@@ -366,28 +366,6 @@ class InstancePerClassExecution : IExecution
 }
 ```
 
-```cs
-public class CalculatorTests
-{
-    private readonly Calculator calculator;
-
-    public CalculatorTests()
-    {
-        calculator = new Calculator();
-    }
-
-    public void ShouldAdd()
-    {
-        calculator.Add(2, 3).ShouldBe(5);
-    }
-
-    public void ShouldSubtract()
-    {
-        calculator.Subtract(5, 3).ShouldBe(2);
-    }
-}
-```
-
 ## Example: Async Setup
 
 Imagine you start testing a new system and you occasionally find that the test methods in your test class all share a few setup steps. You might factor that code into the test class constructor, allowing each test method to focus on the individual scenario at hand.
