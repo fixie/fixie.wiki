@@ -236,7 +236,7 @@ class ParameterizedExecution : IExecution
          }
          else
          {
-            await test.Run(parameters);
+            await test.Run();
          }
       }
    }
