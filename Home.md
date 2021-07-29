@@ -542,7 +542,7 @@ class TestProject : ITestProject
    public void Configure(TestConfiguration configuration, TestEnvironment environment)
    {
       if (environment.IsContinuousIntegration())
-         configuration.Reports.Add(XmlReport.Create(context, "Report.xml"));
+         configuration.Reports.Add(XmlReport.Create(environment, "Report.xml"));
    }
 }
 ```
