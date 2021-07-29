@@ -392,7 +392,7 @@ public class CalculatorTests
 
 Imagine you start testing a new system and you occasionally find that the test methods in your test class all share a few setup steps. You might factor that code into the test class constructor, allowing each test method to focus on the individual scenario at hand.
 
-That's great, until you any of your setup steps involve `async` methods. Test methods can be `async`, but C# constructors cannot. It might seem that you're stuck with leaving out the test class constructor, and repeating the `async` setup steps within each test method.
+That's great, until any of your setup steps involve `async` methods. Test methods can be `async`, but C# constructors cannot. It might seem that you're stuck with leaving out the test class constructor, and repeating the `async` setup steps within each test method.
 
 Instead, we can take over both the discovery and execution phases in order to describe a synchronous-or-asynchronous test setup convention:
 
