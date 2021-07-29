@@ -125,7 +125,7 @@ Your own `IDiscovery` is free to apply different logic to narrow down the set of
 
 Your own `IExecution` is free to apply different logic before, after, and during each test being run. You're handed a `TestSuite` containing all the discovered test classes and test methods, and are free to perform any logic you want around calls to `test.Run()` and its overloads. Here, we see the Default Convention simply invokes each discovered test once with zero parameters. No test class instance is mentioned here, so like xUnit you will get one instantiation of the test class for each call to `test.Run()`.
 
-If you add multiple conventions, they will run in order. Each `IExecution` runs the test found by the corresponding `IDiscovery`.
+If you add multiple conventions, they will run in order. Each `IExecution` runs the tests found by the corresponding `IDiscovery`.
 
 
 ## Example: Attribute-Based Discovery
