@@ -469,7 +469,7 @@ class TestProject : ITestProject
 {
    public void Configure(TestConfiguration configuration, TestEnvironment environment)
    {
-      var args = environmnet.CustomArguments; // ["--anything", "you", "--need", "goes", "--here"]
+      var args = environment.CustomArguments; // ["--anything", "you", "--need", "goes", "--here"]
 
       // Parse 'args' as you would any args passed to Main(...).
    }
