@@ -128,7 +128,7 @@ Your own `IExecution` is free to apply different logic before, after, and during
 If you add multiple conventions, they will run in order. Each `IExecution` runs the tests found by the corresponding `IDiscovery`.
 
 
-## Example: Attribute-Based Discovery
+## Recipe: Attribute-Based Discovery
 
 Let's say you prefer using attributes to identify your tests, as in xUnit and NUnit. Begin by defining your conventional attributes:
 
@@ -191,7 +191,7 @@ public class CalculatorTester
 }
 ```
 
-## Example: Attribute-Based Parameterization
+## Recipe: Attribute-Based Parameterization
 
 The Default Convention has no opinions about where test parameters might come from. In order to work with parameterized tests, you'll need to express your parameterization scheme in the execution phase.
 
@@ -267,7 +267,7 @@ public class CalculatorTests
 }
 ```
 
-## Example: Skipping Tests
+## Recipe: Skipping Tests
 
 Don't skip tests.
 
@@ -339,7 +339,7 @@ class DescriptiveBugMagnetExecution : IExecution
 
 ```
 
-## Example: Infrequent Construction
+## Recipe: Infrequent Construction
 
 Just like xUnit, `await test.Run()` implicitly constructs one instance of your test class for each test invocation. Contrast this with NUnit,
 which constructs a test class once and reuses that instance across all the test methods. You might wish to set up some shared state using
@@ -366,7 +366,7 @@ class InstancePerClassExecution : IExecution
 }
 ```
 
-## Example: Async Setup
+## Recipe: Async Setup
 
 Imagine you start testing a new system and you occasionally find that the test methods in your test class all share a few setup steps. You might factor that code into the test class constructor, allowing each test method to focus on the individual scenario at hand.
 
