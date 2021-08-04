@@ -35,7 +35,7 @@ Rider does not recognize Test Adapters by default. In addition to installing the
 
 *Warning:* You may find that enabling this setting does not immediately result in Rider detecting tests. Before submitting an Issue, attempt to disable, save, re-enable, save, and restart Rider in order to truly enable Test Adapter support.
 
-Unlike Visual Studio Test Explorer, when a test method has multiple test cases, each individual pass or failure appears in the tree as child nodes of the test method. The consequence is that it is tempting to select an individual *result* and run *that*, which doesn't really make sense for Fixie's dynamic parameterization. If you try, ReSharper will show the run as inconclusive. Instead, select the test and run *that*:
+Unlike Visual Studio Test Explorer, when a test method has multiple test cases, each individual pass or failure appears in the tree as child nodes of the test method. The consequence is that it is tempting to select an individual *result* and run *that*, which doesn't really make sense for Fixie's dynamic parameterization. If you try, Rider will show the run as inconclusive. Instead, select the test and run *that*:
 
 ![Rider - Test Runner](images/RiderTestRunner.png)
 
