@@ -5,7 +5,6 @@ Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis 
 * [[Command Line Arguments|Command-Line-Arguments]]
 * [[Test Runner Integrations|Test-Runner-Integrations]]
 * [[Continuous Integration Tools|Continuous-Integration-Tools]]
-* [F# Support](#f-support)
 
 # Quick Start
 
@@ -415,30 +414,9 @@ With this convention, we can write test classes in a few ways:
 2. A test class could have a synchronous `public void SetUp()`, and it will be invoked right before each test.
 3. A test class could have an asynchronous `public async Task SetUp()`, and it will be invoked and awaited right before each test.
 
-# F# Support
+## Recipe: F# Modules
 
 Installation and usage within an F# test project is essentially the same as for C#, though F#'s inherent brevity for all-static *modules* allows for extra-clean test files. Consider using a convention with a custom `IDiscovery` that recognizes static methods as tests:
-
-```xml
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <PropertyGroup>
-    <TargetFramework>net5.0</TargetFramework>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Fixie.TestAdapter" Version="3.1.0" />
-    <PackageReference Include="Shouldly" Version="3.0.2" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Include="TestModuleDiscovery.fs" />
-    <Compile Include="TestProject.fs" />
-    <Compile Include="CalculatorTests.fs" />
-  </ItemGroup>
-
-</Project>
-```
 
 ```fs
 namespace FSharp.Tests
@@ -467,7 +445,6 @@ type TestProject () =
     member this.Configure(configuration: TestConfiguration, environment: TestEnvironment) =
       configuration.Conventions.Add<TestModuleDiscovery, DefaultExecution>()
 ```
-
 
 ```fs
 module Example.Tests.CalculatorTests
