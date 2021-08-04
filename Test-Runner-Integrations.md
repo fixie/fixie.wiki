@@ -37,5 +37,5 @@ Rider does not recognize Test Adapters by default. In addition to installing the
 
 Unlike Visual Studio Test Explorer, when a test method has multiple test cases, each individual pass or failure appears in the tree as child nodes of the test method. The consequence is that it is tempting to select an individual *result* and run *that*, which doesn't really make sense for Fixie's dynamic parameterization. If you try, ReSharper will show the run as inconclusive. Instead, select the test and run *that*:
 
-![Rider- Test Runner](images/RiderTestRunner.png)
+![Rider - Test Runner](images/RiderTestRunner.png)
 
