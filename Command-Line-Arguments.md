@@ -1,5 +1,5 @@
 * [dotnet fixie](#dotnet-fixie)
-* [Filtering with --tests](#filtering-with-tests)
+* [Filtering with --tests](#filtering-with---tests)
 * [Custom Arguments](#custom-arguments)
 
 # dotnet fixie
