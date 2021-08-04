@@ -1,3 +1,7 @@
+* [dotnet fixie](#dotnet-fixie)
+* [Custom Arguments](#custom-arguments)
+
+# dotnet fixie
 ```
 Usage: dotnet fixie [project]... [options] [-- [custom arguments]...]
 
@@ -32,7 +36,7 @@ Usage: dotnet fixie [project]... [options] [-- [custom arguments]...]
         Arbitrary arguments made available to custom discovery/execution classes.
 ```
 
-## Custom Arguments
+# Custom Arguments
 
 A discovery or execution customization class can access arbitrary command line arguments. Any command line arguments which appear after the special `--` separator argument will be available to you on your `ITestProject`'s `TestEnvrionment`. You're free to inspect the arguments directly, or process them with any command line argument parser just as you would with the `args` parameter of a `Main` method.
 
