@@ -4,6 +4,10 @@ First, be sure you have installed the [Fixie.TestAdapter](https://www.nuget.org/
 
 When a test method has multiple test cases, such as when a custom convention invokes a parameterized test method multiple times with different inputs, Fixie treats the individual passes and failures as independent *results* of the single *test*. Different test runners are free to display and interact with these in different ways, as seen below. Keep in mind, though, that the dynamic nature of parameterized tests in Fixie means that it doesn't make sense to "run" a single *result* again... instead you run the *test* again.
 
+* [Visual Studio: Test Explorer](#visual-studio-test-explorer)
+* [Visual Studio: ReSharper](#visual-studio-resharper)
+* [JetBrains Rider](#jetBrains-rider)
+* [Other IDEs](#other-ides)
 
 # Visual Studio: Test Explorer
 
@@ -14,7 +18,7 @@ When a test method has multiple test cases, each individual pass or failure appe
 ![Test Explorer](images/TestExplorer.png)
 
 
-# Visual Studio: ReSharper Test Runner
+# Visual Studio: ReSharper
 
 ReSharper does not recognize Test Adapters by default. In addition to installing the Fixie.TestAdapter package, you must also enable Test Adapter support in ReSharper's test settings:
 
@@ -25,7 +29,7 @@ Unlike Visual Studio Test Explorer, when a test method has multiple test cases, 
 ![ReSharper - Test Runner](images/ReSharperTestRunner.png)
 
 
-# JetBrains Rider: Test Runner
+# JetBrains Rider
 
 Rider's setup and usage mirrors that of ReSharper above.
 
