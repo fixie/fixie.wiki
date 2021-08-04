@@ -4,8 +4,8 @@ Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis 
 * [Customizing the Test Project Lifecycle](#customizing-the-test-project-lifecycle)
 * [Command Line Arguments](#command-line-arguments)
   * [Custom Arguments](#custom-arguments)
-* [Test Runner Integrations](#test-runner-integrations)
-  * [Visual Studio](#visual-studio)
+* [[Test Runner Integrations|Test-Runner-Integrations]]
+* [Continuous Integration Tools](#continuous-integration-tools)
   * [Azure DevOps](#azure-devops)
   * [TeamCity](#teamcity)
   * [AppVeyor](#appveyor)
@@ -476,13 +476,7 @@ class TestProject : ITestProject
 }
 ```
 
-# Test Runner Integrations
-
-## Visual Studio
-
-If you have installed the [Fixie.TestAdapter](https://www.nuget.org/packages/Fixie.TestAdapter/) package, tests are discovered and executed in Test Explorer. When a test method has multiple test cases, such as when a custom convention invokes a parameterized test method multiple times with different inputs, each individual pass or failure appears in the detail pane:
-
-![Test Explorer](images/TestExplorer.png)
+# Continuous Integration Tools
 
 ## Azure DevOps
 
