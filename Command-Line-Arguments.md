@@ -1,4 +1,5 @@
 * [dotnet fixie](#dotnet-fixie)
+* [Filtering with --tests](#filtering-with-tests)
 * [Custom Arguments](#custom-arguments)
 
 # dotnet fixie
@@ -35,6 +36,29 @@ Usage: dotnet fixie [project]... [options] [-- [custom arguments]...]
     custom arguments
         Arbitrary arguments made available to custom discovery/execution classes.
 ```
+
+# Filtering with --tests
+
+The optional argument `--tests` (abbreviated `-t`) lets you specify which tests to run.
+
+A full test name match will run that single test:
+
+    dotnet fixie MyTestProject --tests Full.Namespace.MyTestClass.MyTestMethod
+
+To avoid having to type the full namespace or method name, there is an implicit wildcard at the start and end of the pattern. Here we run an entire test class:
+
+    dotnet fixie MyTestProject --tests MyTestClass
+
+There is an implicit lowercase letter wildcard, whenever a capital letter is followed by a non-lowercase character. In other words, you can type "MTC" to match "MyTestClass". Here we run a select few related tests within that class:
+
+    dotnet fixie MyTestProject --tests MTC.ShouldValidateThat
+
+Although unnecessary in most realistic cases, an explicit `*` wildcard will match any sequence of zero or more characters:
+
+    dotnet fixie MyTestProject --tests MTC.*Validate
+
+When all tests are run by omitting the `--tests` argument, passing tests are omitted for brevity. However, because a `--tests` pattern may in fact be more inclusive than the developer intended, the console output will include *passing* test names in addition to other test results as feedback whenever this argument is used.
+
 
 # Custom Arguments
 
