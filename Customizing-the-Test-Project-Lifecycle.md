@@ -46,13 +46,6 @@ Your own `IExecution` is free to apply different logic before, after, and during
 
 If you add multiple conventions, they will run in order. Each `IExecution` runs the tests found by the corresponding `IDiscovery`.
 
-* [Recipe: Attribute-Based Discovery](#recipe-attribute-based-discovery)
-* [Recipe: Attribute-Based Parameterization](#recipe-attribute-based-parameterization)
-* [Recipe: Skipping Tests](#recipe-skipping-tests)
-* [Recipe: Infrequent Construction](#recipe-infrequent-construction)
-* [Recipe: Async Setup](#recipe-async-setup)
-* [Recipe: F# Modules](#recipe-f-modules)
-
 ## Recipe: Attribute-Based Discovery
 
 Let's say you prefer using attributes to identify your tests, as in xUnit and NUnit. Begin by defining your conventional attributes:
