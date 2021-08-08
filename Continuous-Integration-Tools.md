@@ -1,8 +1,3 @@
-* [Azure DevOps](#azure-devops)
-* [TeamCity](#teamcity)
-* [AppVeyor](#appveyor)
-* [XML Reports](#xml-reports)
-
 # Azure DevOps
 
 When `dotnet fixie` runs under Azure DevOps, results are reported to the "Tests" tab:
