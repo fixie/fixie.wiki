@@ -1,6 +1,6 @@
 # dotnet fixie
 
-Similar to `dotnet test`, `dotnet fixie` offers significantly better performance, simpler output, and simpler control over Fixie-specific features.
+Similar to `dotnet test`, `dotnet fixie` offers significantly better performance, simpler output, and control over Fixie-specific features.
 
 ```
 Usage: dotnet fixie [project]... [options] [-- [custom arguments]...]
