@@ -1,6 +1,6 @@
 Like other .NET test frameworks, Fixie implements a .NET "Test Adapter". Any IDE test runner capable of working with these Test Adapters works with Fixie.
 
-First, be sure you have installed the [Fixie.TestAdapter](https://www.nuget.org/packages/Fixie.TestAdapter/) package as suggested in the  [[Quick Start|Home#quick-start]].
+First, be sure you have installed the [Fixie.TestAdapter](https://www.nuget.org/packages/Fixie.TestAdapter/) package as suggested in the  [[Quick Start|Quick-Start]].
 
 When a test method has multiple test cases, such as when a custom convention invokes a parameterized test method multiple times with different inputs, Fixie treats the individual passes and failures as independent *results* of the single *test*. Different test runners are free to display and interact with these in different ways, as seen below. Keep in mind, though, that the dynamic nature of parameterized tests in Fixie means that it doesn't make sense to "run" a single *result* again... instead you run the *test* again.
 
