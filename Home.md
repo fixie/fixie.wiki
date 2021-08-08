@@ -60,7 +60,6 @@ public class CalculatorTests
 To run your tests from the command line, execute `dotnet fixie` indicating your test project(s):
 
 ```
-$ cd Example.Tests
 $ dotnet fixie *.Tests
 
 Running Example.Tests
