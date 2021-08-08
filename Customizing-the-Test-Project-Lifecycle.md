@@ -4,7 +4,7 @@ In the discovery phase, the framework inspects your test project and finds all t
 
 In the execution phase, the discovered test methods are invoked, and their results are tallied and reported.
 
-We've already seen Fixie's "Default Convention" in the [Quick Start](#quick-start). If you have different opinions about how your test should be discovered and executed, you can replace the Default Convention with your own. To get started, then, let's first *recreate* the Default Convention explicitly. Taking the project you started in the [Quick Start](#quick-start), add these implementations of `ITestProject`, `IDiscovery`, and `IExecution`:
+We've already seen Fixie's "Default Convention" in the [[Quick Start|Quick-Start]]. If you have different opinions about how your test should be discovered and executed, you can replace the Default Convention with your own. To get started, then, let's first *recreate* the Default Convention explicitly. Taking the project you started in the [[Quick Start|Quick-Start]], add these implementations of `ITestProject`, `IDiscovery`, and `IExecution`:
 
 ```cs
 class TestProject : ITestProject
