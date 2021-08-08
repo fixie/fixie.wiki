@@ -1,7 +1,3 @@
-* [dotnet fixie](#dotnet-fixie)
-* [Filtering with --tests](#filtering-with---tests)
-* [Custom Arguments](#custom-arguments)
-
 # dotnet fixie
 ```
 Usage: dotnet fixie [project]... [options] [-- [custom arguments]...]
