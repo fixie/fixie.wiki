@@ -13,7 +13,7 @@ Unlike MSTest and xUnit, **do not reference Microsoft.NET.Test.Sdk yourself**.
     <TargetFramework>net5.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Fixie.TestAdapter" Version="3.1.0" />
+    <PackageReference Include="Fixie.TestAdapter" Version="3.2.0" />
     <PackageReference Include="Shouldly" Version="3.0.2" />
   </ItemGroup>
 </Project>
@@ -23,7 +23,7 @@ To run tests from the command line with the `dotnet fixie` command, install [Fix
 
 ```sh
 > dotnet new tool-manifest       # If you have not installed any tools in this repo yet.
-> dotnet tool install Fixie.Console --version 3.1.0
+> dotnet tool install Fixie.Console --version 3.2.0
 ```
 
 Add a test class to the project. By default, a test class is any class whose name ends with Tests, and public instance methods in that class will be treated as tests. The test class will be instantiated once per test method. These defaults can be customized, but provide a simple starting point:
