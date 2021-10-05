@@ -317,7 +317,7 @@ class SetupExecution : IExecution
          {
             var instance = testClass.Construct();
 
-            var setUp = testClass.Type.GetMethod("SetUp");
+            var method = testClass.Type.GetMethod("SetUp");
             if (method != null)
                await method.Call(instance);
 
