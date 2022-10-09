@@ -5,7 +5,7 @@ However, some kinds of contributions tend to be hard to adopt swiftly, if at all
 
 ## New Features
 
-An unanticipated PR that adds a new feature is very likely to be rejected.
+**An unanticipated PR that adds a new feature is very likely to be rejected.**
 
 Fixie's primary design goal is to provide a minimal API with flexible customization hooks *so that adding new features won't even be necessary*. If something feels like a missing feature, there is either a customization hook for that *or the real missing feature is the missing customization hook*.  
 
@@ -14,7 +14,7 @@ Please start by opening an Issue to discuss the use case and the proposed change
 
 ## Breaking Changes
 
-An unanticipated PR that includes breaking changes is very likely to be rejected.
+**An unanticipated PR that includes breaking changes is very likely to be rejected.**
 
 To minimize wasted effort and rework, Fixie's major version bumps need to take into account the .NET framework release cycle as detailed below. We need to coordinate and plan ahead for breaking changes that would involve a major version bump.
 
@@ -25,14 +25,14 @@ Please start by opening an Issue to discuss the motivation, the proposed change,
 
 ## Code Style Changes
 
-An unanticipated PR that includes code style changes like whitespace or naming conventions is extremly likely to be rejected.
+**An unanticipated PR that includes code style changes like whitespace or naming conventions is extremly likely to be rejected.**
 
 These are incredibly disruptive to any other branch in progress, and increases the code review effort when such changes are mixed in with another substantive change.
 
 
 ## Sweeping Changes
 
-An unanticipated PR that includes sweeping changes to many files across the solution is extremely likely to be rejected.
+**An unanticipated PR that includes sweeping changes to many files across the solution is extremely likely to be rejected.**
 
 An example of such a change would be adopting a new C# feature solution-wide without a motivating use case. These are incredibly disruptive to any other branch in progress.
 
