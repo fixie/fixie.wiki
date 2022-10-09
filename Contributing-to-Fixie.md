@@ -50,4 +50,13 @@ Your bug fix is most likely to be adopted swiftly if you include a minimal repro
 
 **Honestly, you probably don't want to do this. *Here be dragons!*** Adding or removing a target framework (eg. `netcoreapp3.1`, `net7.0`) is especially impactful and carries with it several gotchas specific to Fixie's roadmap planning, implementation, and end user environment support goals.
 
-**An unanticipated PR touching target frameworks will be closed.**
+**An unanticipated PR for adding or removing a target framework will be closed.**
+
+An *anticipated* PR for adding or removing a target framework must follow the guidance below *to the letter* to ensure success.
+
+* We can adopt a new target framework the moment it is available, taking care to treat it as a non-breaking change to Fixie. Additionally, we want to add such a framework *before* the next breaking major version bump to Fixie itself, to ensure end users have a frictionless upgrade path as they migrate their own solutions to newer target frameworks.
+
+* We can only remove a target framework in agreement with Fixie's roadmap and promised support window. Otherwise, we break the experience for end users who are still using the older framework. In general, we defer removing a framework until the next planned breaking major version of Fixie, and when we do we take into account Microsoft's own support windows.
+
+
+
