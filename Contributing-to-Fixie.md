@@ -3,6 +3,13 @@ Outside contributions to Fixie's development have been pivotal to its success. T
 However, some kinds of contributions tend to be hard to adopt swiftly, if at all. Before making a nontrivial contribution, be sure to take the following guidance into account.
 
 
+## Bug Fixes
+
+Even unanticipated bug fix PRs are very likely to be included, but you can improve the odds by providing as much context and clarity as possible in your PR. The more clear your description of the problem and of your reasoning behind the fix, the easier it is to evaluate the change for inclusion.
+
+Your bug fix is most likely to be adopted swiftly if you include a minimal reproduction case, either in the PR description or ideally within the branch. If you can do so within the branch, reveal the problem with a failing test and then resolve it. If the revelation and resolution are in distinct commits, that makes it easier to truly witness and confirm the problem during code review.
+
+
 ## New Features
 
 **An unanticipated PR that adds a new feature is very likely to be rejected.**
@@ -37,13 +44,6 @@ These are incredibly disruptive to any other branch in progress, and increases t
 An example of such a change would be adopting a new C# feature solution-wide without a motivating use case. These are incredibly disruptive to any other branch in progress. Although we do apply this kind of work from time to time, it is often a carefully scheduled activity early in development of a planned breaking major version bump, and that timing is influenced by Microsoft's own target framework support windows.
 
 Please start by opening an Issue to discuss the motivation, the proposed change, and the risks of adding defects.
-
-
-## Bug Fixes
-
-Even unanticipated bug fix PRs are very likely to be included, but you can improve the odds by providing as much context and clarity as possible in your PR. The more clear your description of the problem and of your reasoning behind the fix, the easier it is to evaluate the change for inclusion.
-
-Your bug fix is most likely to be adopted swiftly if you include a minimal reproduction case, either in the PR description or ideally within the branch. If you can do so within the branch, reveal the problem with a failing test and then resolve it. If the revelation and resolution are in distinct commits, that makes it easier to truly witness and confirm the problem during code review.
 
 
 ## Target Framework Changes
