@@ -1,6 +1,6 @@
 Outside contributions to Fixie's development have been pivotal to its success. They've fixed bugs, fleshed out existing features, and have ensured the solution behaves consistently across cultures. In particular, outside contributions were key to enabling Visual Studio and JetBrains integrations, and without those the project would be close to useless.
 
-However, some kinds of contributions tend to be hard to adopt swiftly if at all. Before making a nontrivial contribution, be sure to take the following guidance into account.
+However, some kinds of contributions tend to be hard to adopt swiftly, if at all. Before making a nontrivial contribution, be sure to take the following guidance into account.
 
 
 ## New Features
@@ -25,19 +25,23 @@ Please start by opening an Issue to discuss the motivation, the proposed change,
 
 ## Code Style Changes
 
-An unanticipated PR that includes code style changes like whitespace or naming conventions is extremly likely to be rejected. These are incredibly disruptive to any other branch in progress, and increases the code review effort when such changes are mixed in with another substantive change.
+An unanticipated PR that includes code style changes like whitespace or naming conventions is extremly likely to be rejected.
+
+These are incredibly disruptive to any other branch in progress, and increases the code review effort when such changes are mixed in with another substantive change.
 
 
 ## Sweeping Changes
 
-An unanticipated PR that includes sweeping changes to many files across the solution, such as adopting new C# features solution wide without a motivating use case, is extremely likely to be rejected. These are incredibly disruptive to any other branch in progress.
+An unanticipated PR that includes sweeping changes to many files across the solution is extremely likely to be rejected.
 
-Please start by opening an Issue to discuss the motivation,  the proposed change, and the risks of adding defects.
+An example of such a change would be adopting a new C# feature solution-wide without a motivating use case. These are incredibly disruptive to any other branch in progress.
+
+Please start by opening an Issue to discuss the motivation, the proposed change, and the risks of adding defects.
 
 
 ## Bug Fixes
 
-The more clear your description of the problem and of your reasoning behind the fix, the easier it is to evaluate the change for inclusion.
+Even unanticipated bug fix PRs are very likely to be included, but you can improve the odds by providing as much context and clarity as possible in your PR. The more clear your description of the problem and of your reasoning behind the fix, the easier it is to evaluate the change for inclusion.
 
 Your bug fix is most likely to be adopted swiftly if you include a minimal reproduction case, either in the PR description or ideally within the branch. If you can do so within the branch, reveal the problem with a failing test and then resolve it. If the revelation and resolution are in distinct commits, that makes it easier to truly witness and confirm the problem during code review.
 
