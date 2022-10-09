@@ -50,7 +50,7 @@ Your bug fix is most likely to be adopted swiftly if you include a minimal repro
 
 **Honestly, you probably don't want to do this. *Here be dragons!*** Adding or removing a target framework (eg. `netcoreapp3.1`, `net7.0`) is especially impactful and carries with it several gotchas specific to Fixie's roadmap planning, implementation, and end user environment support goals.
 
-We commit to the following "support windows" *(last updated 10/9/2022)*:
+We commit to the following "support windows" *(last updated 2022-10-09)*:
 
 | Fixie Version  | Supported Target Frameworks |
 | ------------- | ------------- |
