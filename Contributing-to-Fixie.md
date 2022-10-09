@@ -1,0 +1,49 @@
+Outside contributions to Fixie's development have been pivotal to its success. They've fixed bugs, fleshed out existing features, and have ensured the solution behaves consistently across cultures. In particular, outside contributions were key to enabling Visual Studio and JetBrains integrations, and without those the project would be close to useless.
+
+However, some kinds of contributions tend to be hard to adopt swiftly if at all. Before making a nontrivial contribution, be sure to take the following guidance into account.
+
+
+## New Features
+
+An unanticipated PR that adds a new feature is very likely to be rejected.
+
+Fixie's primary design goal is to provide a minimal API with flexible customization hooks *so that adding new features won't even be necessary*. If something feels like a missing feature, there is either a customization hook for that *or the real missing feature is the missing customization hook*.  
+
+Please start by opening an Issue to discuss the use case and the proposed change.
+
+
+## Breaking Changes
+
+An unanticipated PR that includes breaking changes is very likely to be rejected.
+
+To minimize wasted effort and rework, Fixie's major version bumps need to take into account the .NET framework release cycle as detailed below. We need to coordinate and plan ahead for breaking changes that would involve a major version bump.
+
+A breaking change also has a large hidden cost in the QA effort prior to a release: most of Fixie's development effort hides in its IDE integrations, which can only truly be tested by hand in end-to-end sample solutions outside of the Fixie solution itself.
+
+Please start by opening an Issue to discuss the motivation, the proposed change, and the impact to users.
+
+
+## Code Style Changes
+
+An unanticipated PR that includes code style changes like whitespace or naming conventions is extremly likely to be rejected. These are incredibly disruptive to any other branch in progress, and increases the code review effort when such changes are mixed in with another substantive change.
+
+
+## Sweeping Changes
+
+An unanticipated PR that includes sweeping changes to many files across the solution, such as adopting new C# features solution wide without a motivating use case, is extremely likely to be rejected. These are incredibly disruptive to any other branch in progress.
+
+Please start by opening an Issue to discuss the motivation,  the proposed change, and the risks of adding defects.
+
+
+## Bug Fixes
+
+The more clear your description of the problem and of your reasoning behind the fix, the easier it is to evaluate the change for inclusion.
+
+Your bug fix is most likely to be adopted swiftly if you include a minimal reproduction case, either in the PR description or ideally within the branch. If you can do so within the branch, reveal the problem with a failing test and then resolve it. If the revelation and resolution are in distinct commits, that makes it easier to truly witness and confirm the problem during code review.
+
+
+## Target Framework Changes
+
+**Honestly, you probably don't want to do this. *Here be dragons!*** Adding or removing a target framework (eg. `netcoreapp3.1`, `net7.0`) is especially impactful and carries with it several gotchas specific to Fixie's roadmap planning, implementation, and end user environment support goals.
+
+**An unanticipated PR touching target frameworks will be closed.**
