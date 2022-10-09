@@ -79,6 +79,8 @@ The code changes provoked by build and test failures during the process below te
 
 If you need to add or update `#if` conditional compilation, try to phrase those blocks with explicit mentions of the relevant framework (e.g. `#if NET6_0`). When dealing with `#else`, make sure that the overall conditional is phrased such that the oldest framework appears literally in the directives. Imagine years later when that specific target framework is to be removed: by phrasing these explicitly with their eventual removal in mind, we set ourselves up for success, ensuring the compiler will alert us to dead code at the time the target framework is later removed, automating the elimination of dead code.
 
+<details><summary>Follow exactly this commit by commit guidance...</summary>
+
 1. Include the new target framework's *Major.Minor* .NET SDK version number in all GitHub Actions workflows when `actions/setup-dotnet` is invoked.
    
    Although the build image likely has the SDKs installed already, resulting in a fast no-op, being explicit here future-proofs our builds in the event GitHub later phases out an SDK from the build image.
@@ -111,8 +113,11 @@ If you need to add or update `#if` conditional compilation, try to phrase those 
    The most likely thing to go wrong here would be in failing to mirror `Fixie.TestAdapter` changes in both the `*.csproj` and `*.nuspec` files.
    
    Commit.
+</details>
 
 ### Removing a Supported Target Framework
+
+<details><summary>Follow exactly this commit by commit guidance...</summary>
 
 1. Visit and address the `<TargetFramework>` in `Fixie.Console.csproj`.
    
@@ -141,3 +146,4 @@ If you need to add or update `#if` conditional compilation, try to phrase those 
 6. Remove the old target framework's *Major.Minor* .NET SDK version number from all GitHub Actions workflows when `actions/setup-dotnet` is invoked, now that it is no longer needed for reliable builds.
    
    Commit.
+</details>
