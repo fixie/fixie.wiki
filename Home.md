@@ -22,3 +22,4 @@ Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis 
   * [[TeamCity|Continuous-Integration-Tools#teamcity]]
   * [[AppVeyor|Continuous-Integration-Tools#appveyor]]
   * [[XML Reports|Continuous-Integration-Tools#xml-reports]]
+* [[Contributing to Fixie|Contributing-to-Fixie]]
