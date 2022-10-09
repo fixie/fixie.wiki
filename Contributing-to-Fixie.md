@@ -54,8 +54,8 @@ We commit to the following "support windows" *(last updated 10/9/2022)*:
 
 | Fixie Version  | Supported Target Frameworks |
 | ------------- | ------------- |
-| 3.x  | netcoreapp3.1, net6.0, *net7.0 (planned)* |
-| *4.x (planned)* | net6.0, net7.0  |
+| `3.x`  | `netcoreapp3.1`, `net6.0`, *net7.0 (planned)* |
+| *4.x (planned)* | `net6.0`, `net7.0`  |
 
 * We can adopt a new target framework the moment it is available, taking care to treat it as a non-breaking change to Fixie. Additionally, we want to add such a framework *before* the next breaking major version bump to Fixie itself, to ensure end users have a frictionless upgrade path as they migrate their own solutions to newer target frameworks.
 
