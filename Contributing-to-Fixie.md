@@ -39,7 +39,7 @@ Please start by opening an Issue to discuss the motivation, the proposed change,
 
 ## Code Style Changes
 
-**An unanticipated PR that includes code style changes like whitespace or naming conventions is extremly likely to be rejected.**
+**An unanticipated PR that includes code style changes like whitespace or naming conventions is extremely likely to be rejected.**
 
 These are incredibly disruptive to any other branch in progress, and increases the code review effort when such changes are mixed in with another substantive change.
 
