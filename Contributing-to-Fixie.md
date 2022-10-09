@@ -75,6 +75,8 @@ Do not use automated migration tools. Fixie has too many atypical constraints fo
 
 The code changes provoked by build and test failures during the process below tend to be subtle and impactful. Making a change just to get a test to turn green, for instance, might in fact be hiding a new defect or regression. Be sure to provide context and reasoning behind each code change in the commits themselves. This increases the chances of a successful and swift code review and merge.
 
+If you need to add new `#if` conditional compilation, try to phrase it in terms of the new framework (e.g. `#if NET6_0` or its inverse `#if !NET6_0`). Imagine years later when that specific target framework is to be removed: by phrasing these explicitly in terms of the framework addition that provoked them, the compiler will alert us to dead code at the time the target framework is later removed, automating the elimination of dead code.
+
 1. Include the new target framework's *Major.Minor* .NET SDK version number in all GitHub Actions workflows when `actions/setup-dotnet` is invoked.
    
    Although the build image likely has the SDKs installed already, resulting in a fast no-op, being explicit here future-proofs our builds in the event GitHub later phases out an SDK from the build image.
