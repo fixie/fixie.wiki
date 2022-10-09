@@ -10,6 +10,13 @@ Even unanticipated bug fix PRs are very likely to be included, but you can impro
 Your bug fix is most likely to be adopted swiftly if you include a minimal reproduction case, either in the PR description or ideally within the branch. If you can do so within the branch, reveal the problem with a failing test and then resolve it. If the revelation and resolution are in distinct commits, that makes it easier to truly witness and confirm the problem during code review.
 
 
+## Missing Description
+
+**An unanticipated PR with little to no Description is very likely to be rejected.**
+
+Receiving a PR is a job. A job can be welcome and fulfilling, but a job with no context is likely one you wouldn't want to sign up for either. Asking the reviewer to spend time and energy just to figure out what is going on or what train of thought you had in secret is a rough way to start a conversation.
+
+
 ## New Features
 
 **An unanticipated PR that adds a new feature is very likely to be rejected.**
