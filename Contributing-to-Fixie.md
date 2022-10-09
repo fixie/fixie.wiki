@@ -1,6 +1,6 @@
 Outside contributions to Fixie's development have been pivotal to its success. They've fixed bugs, fleshed out existing features, and have ensured the solution behaves consistently across cultures. In particular, outside contributions were key to enabling Visual Studio and JetBrains integrations, and without those the project would be close to useless.
 
-However, some kinds of contributions tend to be hard to adopt swiftly, if at all. Before making a nontrivial contribution, be sure to take the following guidance into account.
+However, some kinds of contributions tend to be hard to adopt swiftly, if at all. Before making a contribution, be sure to take the following guidance into account.
 
 
 ## Bug Fixes
