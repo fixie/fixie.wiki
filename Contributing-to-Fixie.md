@@ -34,7 +34,7 @@ These are incredibly disruptive to any other branch in progress, and increases t
 
 **An unanticipated PR that includes sweeping changes to many files across the solution is extremely likely to be rejected.**
 
-An example of such a change would be adopting a new C# feature solution-wide without a motivating use case. These are incredibly disruptive to any other branch in progress.
+An example of such a change would be adopting a new C# feature solution-wide without a motivating use case. These are incredibly disruptive to any other branch in progress. Although we do apply this kind of work from time to time, it is often a carefully scheduled activity early in development of a planned breaking major version bump, and that timing is influenced by Microsoft's own target framework support windows.
 
 Please start by opening an Issue to discuss the motivation, the proposed change, and the risks of adding defects.
 
