@@ -65,7 +65,7 @@ An *anticipated* PR for adding or removing a target framework must follow the gu
 
 * We can only remove a target framework in agreement with Fixie's roadmap and promised support window. Otherwise, we break the experience for end users who are still using the older framework. In general, we defer removing a framework until the next planned breaking major version of Fixie, and when we do we take into account Microsoft's own support windows.
 
-* Since removing old frameworks often raises the lowest common C# version available to us, it can be tempting adopt neat language features in the same PR when removing a target framework. Do not mix such changes in with the target framework removal PR. We'd rather adopt such things with care in separate PRs so that the historically-challenging framework changes can be evaluated as easily as possible.
+* Since removing old frameworks often raises the lowest common C# version available to us, it can be tempting to adopt new language features in the same PR when removing a target framework. Do not mix such changes in with the target framework removal PR. We'd rather adopt such things with care in separate PRs so that the historically-challenging framework changes can be evaluated as easily as possible.
 
 ### Adding a Supported Target Framework
 
