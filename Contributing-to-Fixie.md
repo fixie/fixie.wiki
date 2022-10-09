@@ -65,6 +65,10 @@ We commit to the following "support windows" *(last updated 2022-10-09)*:
 
 An *anticipated* PR for adding or removing a target framework must follow the guidance below *to the letter* to ensure success.
 
+### Adding a Supported Target Framework
 
+- Include the new target framework's *Major.Minor* .NET SDK version number in all GitHub Actions workflows when `actions/setup-dotnet` is invoked. Although the build image likely has the SDKs installed already, resulting in a fast no-op, being explicit here future-proofs our builds in the event GitHub later phases out an SDK from the build image.
 
+### Removing a Supported Target Framework
 
+- Remove the old target framework's *Major.Minor* .NET SDK version number from all GitHub Actions workflows when `actions/setup-dotnet` is invoked, now that it is no longer needed for reliable builds.
