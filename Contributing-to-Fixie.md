@@ -73,11 +73,11 @@ An *anticipated* PR for adding or removing a target framework must follow the gu
 
 * If you need to add or update `#if` conditional compilation logic, try to phrase those blocks with explicit mentions of the relevant frameworks (e.g. `#if NET6_0`). When dealing with `#else`, make sure that the overall conditional is phrased such that the oldest framework appears literally in the directives. Imagine years later when that specific target framework is to be removed: by phrasing these explicitly with their eventual removal in mind, we set ourselves up for success, ensuring the compiler will alert us to dead code at the time the target framework is later removed, automating the elimination of dead code and avoiding subtle silent behavior changes!
 
-### Adding a Supported Target Framework
+* Do not use automated migration tools. Fixie has too many atypical constraints for such tools to work, and verifying the output at code review time would involve doing the work again manually in a throw-away branch and then comparing the branches anyway, which as outlined below results in a nicely focused branch that is easy to review on its own.
 
-Do not use automated migration tools. Fixie has too many atypical constraints for such tools to work, and verifying the output at code review time would involve doing the work again manually in a throw-away branch and then comparing the branches anyway, which as outlined below results in a nicely focused branch that is easy to review on its own.
+* The code changes provoked by build and test failures during the processes below tend to be subtle and impactful. Making a change just to get a test to turn green, for instance, might in fact be hiding a new defect or regression. Be sure to provide context and reasoning behind each code change in the commits themselves. This increases the chances of a successful and swift code review and merge.
 
-The code changes provoked by build and test failures during the process below tend to be subtle and impactful. Making a change just to get a test to turn green, for instance, might in fact be hiding a new defect or regression. Be sure to provide context and reasoning behind each code change in the commits themselves. This increases the chances of a successful and swift code review and merge.
+### Adding a Supported Target Framework?
 
 <details><summary>Follow exactly this commit by commit guidance...</summary>
 
@@ -115,7 +115,7 @@ The code changes provoked by build and test failures during the process below te
    Commit.
 </details>
 
-### Removing a Supported Target Framework
+### Removing a Supported Target Framework?
 
 <details><summary>Follow exactly this commit by commit guidance...</summary>
 
