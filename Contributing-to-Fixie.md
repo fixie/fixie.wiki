@@ -27,7 +27,7 @@ To minimize wasted effort and rework, Fixie's major version bumps need to take i
 
 A breaking change also has a large hidden cost in the QA effort prior to a release: most of Fixie's development effort hides in its IDE integrations, which can only truly be tested by hand in end-to-end sample solutions outside of the Fixie solution itself.
 
-Please start by opening an Issue to discuss the motivation, the proposed change, and the impact to users.
+Please start by opening an Issue to discuss the motivation, the proposed change, and the full scope of the change beyond the code itself.
 
 
 ## Code Style Changes
