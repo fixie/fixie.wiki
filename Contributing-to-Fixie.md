@@ -119,6 +119,8 @@ An *anticipated* PR for adding or removing a target framework must follow the gu
    
    The most likely thing to go wrong here would be in failing to mirror `Fixie.TestAdapter` changes in both the `*.csproj` and `*.nuspec` files.
    
+   Verify that all built package files have the same intended version number. For example, in the past `Fixie.TestAdapter` could silently and incorrectly take on the version 1.0.0.
+   
    Commit.
 </details>
 
@@ -147,6 +149,8 @@ An *anticipated* PR for adding or removing a target framework must follow the gu
 5. Run `pwsh ./build.ps1 --pack` to locally exercise the packaging steps and resolve any issues.
    
    The most likely thing to go wrong here would be in failing to mirror `Fixie.TestAdapter` changes in both the `*.csproj` and `*.nuspec` files.
+   
+   Verify that all built package files have the same intended version number. For example, in the past `Fixie.TestAdapter` could silently and incorrectly take on the version 1.0.0.
    
    Commit.
 
