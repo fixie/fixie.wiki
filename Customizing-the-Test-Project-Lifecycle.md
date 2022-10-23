@@ -4,7 +4,9 @@ In the discovery phase, the framework inspects your test project and finds all t
 
 In the execution phase, the discovered test methods are invoked, and their results are tallied and reported.
 
-We've already seen Fixie's "Default Convention" in the [[Quick Start|Quick-Start]]. If you have different opinions about how your test should be discovered and executed, you can replace the Default Convention with your own. To get started, then, let's first *recreate* the Default Convention explicitly. Taking the project you started in the [[Quick Start|Quick-Start]], add these implementations of `ITestProject`, `IDiscovery`, and `IExecution`:
+# The Default Convention
+
+We've already seen Fixie's "Default Convention" in action in the [[Quick Start|Quick-Start]]. If you have different opinions about how your test should be discovered and executed, you can replace the Default Convention with your own. To get started, then, let's first *recreate* the Default Convention explicitly. Taking the project you started in the [[Quick Start|Quick-Start]], add these implementations of `ITestProject`, `IDiscovery`, and `IExecution`:
 
 ```cs
 class TestProject : ITestProject
@@ -40,11 +42,48 @@ class MyExecution : IExecution
 
 If you have no `ITestProject`, or if your `ITestProject` adds no conventions, Fixie will assume its Default Convention. The Default Convention works exactly as we've recreated it here with `MyDiscovery` and `MyExecution`.
 
-Your own `IDiscovery` is free to apply different logic to narrow down the set of test project classes and methods to those which should be considered test classes and test methods. You might seek an attribute on the classes instead of this *Tests naming convention, or you may opt into static methods as we see in [Recipe: F# Modules](#recipe-f-modules).
+# Custom Conventions
 
-Your own `IExecution` is free to apply different logic before, after, and during each test being run. You're handed a `TestSuite` containing all the discovered test classes and test methods, and are free to perform any logic you want around calls to `test.Run()` and its overloads. Here, we see the Default Convention simply invokes each discovered test once with zero parameters. No test class instance is mentioned here, so like xUnit you will get one instantiation of the test class for each call to `test.Run()`.
+Customization begins by adding one implementation of `ITestProject` to your test project. Within your `ITestProject`, you specify which customizations apply to the containing test assembly.
+
+Your own `IDiscovery` is free to apply different logic to narrow down the set of test project classes and methods to those which should be considered test classes and test methods. You might seek an attribute on the classes instead of the default "*Tests" naming convention, or you may opt into static methods as we see in [Recipe: F# Modules](#recipe-f-modules).
+
+Your own `IExecution` is free to apply different logic before, after, and during each test being run. You're handed a `TestSuite` containing all the discovered test classes and test methods, and are free to perform any logic you want around calls to `test.Run()` and its overloads. Above, we saw the Default Convention simply invokes each discovered test once with zero parameters. No test class instance is mentioned in the default convention, so like xUnit you will get one instantiation of the test class for each call to `test.Run()`. If instead you want to take control of test class instantiation, you can, as we see in [Recipe: Infrequent Construction](#recipe-infrequent-construction).
 
 If you add multiple conventions, they will run in order. Each `IExecution` runs the tests found by the corresponding `IDiscovery`.
+
+Most test frameworks deal heavily with varous test lifecycle hooks, allowing you to perform set-up and tear-down logic before and after each test, before and after each test class, and before and after the assembly itself. Fixie gives you access to all of those pivotal moments as plain code in the `IExecution`:
+
+```cs
+class SampleExecution : IExecution
+{
+   public async Task Run(TestSuite testSuite)
+   {
+      // Test Assembly Set Up
+
+      foreach (var testClass in testSuite.TestClasses)
+      {
+         // Test Class Set Up
+
+         foreach (var test in testClass.Tests)
+         {
+            // Test Set Up
+
+            await test.Run();
+
+            // Test Tear Down
+         }
+
+         // Test Class Tear Down
+      }
+
+      // Test Assembly Tear Down
+   }
+}
+```
+
+It is tempting to add lots of `try`/`catch` logic within your `IExecution.Run` method, but doing so is generally ill-advised. If your test project lifecycle code is throwing exceptions here, you are in a severe undefined state anyway. Fixie provides error handling during such catastrophies, ensuring that every discovered test gets an unambiguous pass, fail, or skip result. Let your `IExecution` fail, and find your troubleshooting evidence in the test results.
+
 
 ## Recipe: Attribute-Based Discovery
 
