@@ -1,6 +1,6 @@
 .NET test frameworks have two phases: *discovery* and *execution*.
 
-In the discovery phase, the framework inspects your test project and finds all the test classes and test methods. For instance, NUnit scans for attributes like `[Test]`, xUnit scans for `[Fact]`, and Fixie scans for the test class naming convention seen above. The discovery phase may happen all on its own, such as when Visual Studio needs to find out the full list of available tests to display within Test Explorer.
+In the discovery phase, the framework inspects your test project and finds all the test classes and test methods. For instance, NUnit scans for attributes like `[Test]`, xUnit scans for `[Fact]`, and Fixie scans for classes whose name ends with "Tests". The discovery phase may happen all on its own, such as when Visual Studio needs to find out the full list of available tests to display within Test Explorer.
 
 In the execution phase, the discovered test methods are invoked, and their results are tallied and reported.
 
