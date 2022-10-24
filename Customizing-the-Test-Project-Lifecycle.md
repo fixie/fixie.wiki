@@ -48,11 +48,11 @@ Customization begins by adding one implementation of `ITestProject` to your test
 
 Your own `IDiscovery` is free to apply different logic to narrow down the set of test project classes and methods to those which should be considered test classes and test methods. You might seek an attribute on the classes instead of the default "*Tests" naming convention, or you may opt into static methods as we see in [Recipe: F# Modules](#recipe-f-modules).
 
-Your own `IExecution` is free to apply different logic before, after, and during each test being run. You're handed a `TestSuite` containing all the discovered test classes and test methods, and are free to perform any logic you want around calls to `test.Run()` and its overloads. Above, we saw the Default Convention simply invokes each discovered test once with zero parameters. No test class instance is mentioned in the default convention, so like xUnit you will get one instantiation of the test class for each call to `test.Run()`. If instead you want to take control of test class instantiation, you can, as we see in [Recipe: Infrequent Construction](#recipe-infrequent-construction).
+Your own `IExecution` is free to apply different logic before, after, and during each test being run. You're handed a `TestSuite` containing all the discovered test classes and test methods, and are free to perform any logic you want around calls to `test.Run()` and its overloads. Above, we saw the Default Convention simply invokes each discovered test once with zero parameters. No test class instance is mentioned in the Default Convention, so like xUnit you will get one instantiation of the test class for each call to `test.Run()`. If instead you want to take control of test class instantiation, you can, as we see in [Recipe: Infrequent Construction](#recipe-infrequent-construction).
 
 If you add multiple conventions, they will run in order. Each `IExecution` runs the tests found by the corresponding `IDiscovery`.
 
-Most test frameworks deal heavily with varous test lifecycle hooks, allowing you to perform set-up and tear-down logic before and after each test, before and after each test class, and before and after the assembly itself. Fixie gives you access to all of those pivotal moments as plain code in the `IExecution`:
+Most test frameworks deal heavily with various test lifecycle hooks, allowing you to perform set-up and tear-down logic before and after each test, before and after each test class, and before and after the test assembly itself. Fixie gives you access to all of those pivotal moments as plain code in the `IExecution`:
 
 ```cs
 class SampleExecution : IExecution
@@ -128,8 +128,8 @@ public class CalculatorTester
 {
    public void NotATest()
    {
-      //This is no longer treated as a test, because it lacks the
-      //[Test] attribute and is skipped over by your IDiscovery.
+      // This is no longer treated as a test, because it lacks the
+      // [Test] attribute and is skipped over by your IDiscovery.
    }
 
    [Test]
@@ -215,9 +215,9 @@ public class CalculatorTests
     [Input(8, 5, 30)]
     public void ShouldSubtract(int x, int y, int expectedDifference)
     {
-        //This Test is invoked twice, once for each [Input(...)],
-        //resulting in two test results, the first of which passes and the
-        //second of which fails.
+        // This Test is invoked twice, once for each [Input(...)],
+        // resulting in two test results, the first of which passes and the
+        // second of which fails.
         var calculator = new Calculator();
         calculator.Subtract(x, y).ShouldBe(expectedDifference);
     }
