@@ -4,7 +4,8 @@ In the discovery phase, the framework inspects your test project and finds all t
 
 In the execution phase, the discovered test methods are invoked, and their results are tallied and reported.
 
-# The Default Convention
+
+## The Default Convention
 
 We've already seen Fixie's "Default Convention" in action in the [[Quick Start|Quick-Start]]. If you have different opinions about how your test should be discovered and executed, you can replace the Default Convention with your own. To get started, then, let's first *recreate* the Default Convention explicitly. Taking the project you started in the [[Quick Start|Quick-Start]], add these implementations of `ITestProject`, `IDiscovery`, and `IExecution`:
 
@@ -42,7 +43,8 @@ class MyExecution : IExecution
 
 If you have no `ITestProject`, or if your `ITestProject` adds no conventions, Fixie will assume its Default Convention. The Default Convention works exactly as we've recreated it here with `MyDiscovery` and `MyExecution`.
 
-# Custom Conventions
+
+## Custom Conventions
 
 Customization begins by adding one implementation of `ITestProject` to your test project. Within your `ITestProject`, you specify which customizations apply to the containing test assembly.
 
