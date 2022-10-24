@@ -2,6 +2,8 @@ Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis 
 
 * [[Quick Start|Quick-Start]]
 * [[Customizing the Test Project Lifecycle|Customizing-the-Test-Project-Lifecycle]]
+  * [[The Default Convention|Customizing-the-Test-Project-Lifecycle#the-default-convention]]
+  * [[Custom Conventions|Customizing-the-Test-Project-Lifecycle#custom-conventions]]
   * [[Recipe: Attribute-Based Discovery|Customizing-the-Test-Project-Lifecycle#recipe-attribute-based-discovery]]
   * [[Recipe: Attribute-Based Parameterization|Customizing-the-Test-Project-Lifecycle#recipe-attribute-based-parameterization]]
   * [[Recipe: Skipping Tests|Customizing-the-Test-Project-Lifecycle#recipe-skipping-tests]]
