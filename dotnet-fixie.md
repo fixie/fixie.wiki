@@ -91,7 +91,7 @@ Let's break down this command to understand it in parts:
 
 `dotnet watch` will initiate a long running watch of your code, and will invoke the command of our choosing each time it detects file changes.
 
-`--project path/to/Your.Tests/` is an argument to `dotnet watch`, indicating which project to watch by specifying the path to that project's folder. Rather than just watching the files in that folder, this will watch for any file changes that msbuild considers a dependency. If Your.Tests references your application, for instance, changes to your application code will be detected. **By choosing a test project that references the largest surface area of your code, you can have `dotnet watch` react to changes saved throughout your solution.
+`--project path/to/Your.Tests/` is an argument to `dotnet watch`, indicating which project to watch by specifying the path to that project's folder. Rather than just watching the files in that folder, this will watch for any file changes that msbuild considers a dependency. If Your.Tests references your application, for instance, changes to your application code will be detected. **By choosing a test `--project` that depends on the largest surface area of your code, you can have `dotnet watch` react to changes saved throughout your solution.**
 
 `fixie` is the `dotnet ...` command that `watch` will invoke for us each time it detects changes.
 
