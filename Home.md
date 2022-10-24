@@ -10,11 +10,11 @@ Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis 
   * [[Recipe: Infrequent Construction|Customizing-the-Test-Project-Lifecycle#recipe-infrequent-construction]]
   * [[Recipe: Async Setup|Customizing-the-Test-Project-Lifecycle#recipe-async-setup]]
   * [[Recipe: F# Modules|Customizing-the-Test-Project-Lifecycle#recipe-f-modules]]
-* `[[dotnet fixie|dotnet-fixie]]`
+* [[dotnet fixie|dotnet-fixie]]
   * [[Command Line Arguments|dotnet-fixie#Command-Line-Arguments]]
   * [[Filtering with --tests|dotnet-fixie#filtering-with---tests]]
   * [[Custom Arguments|dotnet-fixie#custom-arguments]]
-  * `[[dotnet watch|dotnet-fixie#dotnet-watch]]`
+  * [[dotnet watch|dotnet-fixie#dotnet-watch]]
 * [[Test Runner Integrations|Test-Runner-Integrations]]
   * [[Visual Studio: Test Explorer|Test-Runner-Integrations#visual-studio-test-explorer]]
   * [[Visual Studio: ReSharper|Test-Runner-Integrations#visual-studio-resharper]]
