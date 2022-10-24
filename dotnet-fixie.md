@@ -78,3 +78,23 @@ class TestProject : ITestProject
    }
 }
 ```
+
+# `dotnet watch`
+
+`dotnet fixie` pairs naturally with [`dotnet watch`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-watch). By initiating a watch, you can automatically rebuild and run tests in response to file saves in your IDE.
+
+```sh
+dotnet watch --project path/to/Your.Tests/ fixie *.Tests
+```
+
+Let's break down this command to understand it in parts:
+
+`dotnet watch` will initiate a long running watch of your code, and will invoke the command of our choosing each time it detects file changes.
+
+`--project path/to/Your.Tests/` is an argument to `dotnet watch`, indicating which project to watch by specifying the path to that project's folder. Rather than just watching the files in that folder, this will watch for any file changes that msbuild considers a dependency. If Your.Tests references your application, for instance, changes to your application code will be detected. **By choosing a test project that references the largest surface area of your code, you can have `dotnet watch` react to changes saved throughout your solution.
+
+`fixie` is the `dotnet ...` command that `watch` will invoke for us each time it detects changes.
+
+`*.Tests` is an argument to the implied `dotnet fixie`, in this case a project wildcard so that *all* test projects will be run.
+
+By selecting an inclusive `--project` and by invoking `fixie` with an inclusive project wildcard, any code changes in the solution trigger a new build and a new test run, across all test projects, across all `TargetFrameworks` specified in those test projects.
