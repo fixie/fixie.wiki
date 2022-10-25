@@ -129,7 +129,7 @@ class TestProject : ITestProject
 }
 ```
 
-## Recipe: GitHub Actions Job Summary
+## Recipe: GitHub Actions
 
 GitHub Actions [Job Summaries](https://github.blog/2022-05-09-supercharging-github-actions-with-job-summaries/) allow your Jobs' Steps to contribute arbitrary markdown content to the overall results page. You write markdown-formatted text to the file found by inspecting the `GITHUB_STEP_SUMMARY` environment variable. GitHub Actions then collects all of these for presentation.
 
@@ -193,6 +193,21 @@ class GitHubReport :
         if (GetEnvironmentVariable("GITHUB_STEP_SUMMARY") is string summaryFile)
             await File.AppendAllTextAsync(summaryFile, summary);
     }
+}
+```
+
+</details>
+
+<details><summary>TestProject.cs</summary>
+
+```cs
+class TestProject : ITestProject
+{
+   public void Configure(TestConfiguration configuration, TestEnvironment environment)
+   {
+      if (environment.IsContinuousIntegration())
+         configuration.Reports.Add(new GitHubReport(environment));
+   }
 }
 ```
 
