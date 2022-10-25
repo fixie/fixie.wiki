@@ -31,5 +31,5 @@ Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis 
   * [[Reliable Console Output|Reports#reliable-console-output]]
   * [[Conditional Registration of Reports|Reports#conditional-registration-of-reports]]
   * [[XML Reports|Reports#xml-reports]]
-  * [[Recipe GitHub Actions Job Summary|Reports#recipe-github-actions-job-summary]]
+  * [[Recipe: GitHub Actions Job Summary|Reports#recipe-github-actions-job-summary]]
 * [[Contributing to Fixie|Contributing-to-Fixie]]
