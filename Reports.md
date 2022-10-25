@@ -110,7 +110,7 @@ class TestProject : ITestProject
 }
 ```
 
-# XML Reports
+## XML Reports
 
 You can enable XML reporting using the xUnit 2 format. Here, we have a convention in which XML reports are generated only when running in a recognized Continuous Integration system:
 
