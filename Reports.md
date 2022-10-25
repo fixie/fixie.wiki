@@ -128,3 +128,72 @@ class TestProject : ITestProject
    }
 }
 ```
+
+## Recipe: GitHub Actions Job Summary
+
+GitHub Actions [Job Summaries](https://github.blog/2022-05-09-supercharging-github-actions-with-job-summaries/) allow your Jobs' Steps to contribute arbitrary markdown content to the overall results page. You write markdown-formatted text to the file found by inspecting the `GITHUB_STEP_SUMMARY` environment variable. GitHub Actions then collects all of these for presentation.
+
+Here, we output a high level summary of test counts:
+
+<details><summary>GitHubReport.cs</summary>
+
+```cs
+using System.Collections.Generic;
+using System.IO;
+using System.Threading.Tasks;
+using Fixie.Reports;
+using static System.Environment;
+
+class GitHubReport :
+    IHandler<ExecutionStarted>,
+    IHandler<ExecutionCompleted>
+{
+    readonly TestEnvironment environment;
+
+    public GitHubReport(TestEnvironment environment)
+        => this.environment = environment;
+
+    public async Task Handle(ExecutionStarted message)
+    {
+        var assembly = Path.GetFileNameWithoutExtension(environment.Assembly.Location);
+        var framework = environment.TargetFramework;
+
+        await AppendToJobSummary($"## {assembly} ({framework}){NewLine}{NewLine}");
+    }
+
+    public async Task Handle(ExecutionCompleted message)
+    {
+        string detail;
+
+        if (message.Total == 0)
+        {
+            detail = "No tests found.";
+        }
+        else
+        {
+            var parts = new List<string>();
+
+            if (message.Passed > 0)
+                parts.Add($"{message.Passed} passed");
+
+            if (message.Skipped > 0)
+                parts.Add($"{message.Skipped} skipped");
+
+            if (message.Failed > 0)
+                parts.Add($"{message.Failed} failed");
+
+            detail = string.Join(", ", parts);
+        }
+
+        await AppendToJobSummary($"{detail}{NewLine}{NewLine}");
+    }
+
+    static async Task AppendToJobSummary(string summary)
+    {
+        if (GetEnvironmentVariable("GITHUB_STEP_SUMMARY") is string summaryFile)
+            await File.AppendAllTextAsync(summaryFile, summary);
+    }
+}
+```
+
+</details>
