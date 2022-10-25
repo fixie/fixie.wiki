@@ -114,7 +114,7 @@ class TestProject : ITestProject
 
 You can enable XML reporting using the xUnit 2 format.
 
-> This format is generally ill-advised. Redundancy in the nested tags and their associated test case counts requires a growing memory footprint throughout execution of a test assembly, which scales poorly for large test suites. It is deprecated in Fixie v3 and likely to be removed in Fixie v4, at which point it will appear in documentation as a recipe for implementation in a custom report. Consider it an integration of last resort for limited Continuous Integration systems that fail to provide a better reporting experience.
+> This format is generally ill-advised. The nested tag hierarchy and data redundancy results in a growing memory footprint throughout execution of a test assembly, which scales poorly for large test suites. It is deprecated in Fixie v3 and likely to be removed in Fixie v4, at which point it will appear in documentation as a recipe for implementation in a custom report. Consider it an integration of last resort for limited Continuous Integration systems that fail to provide a better reporting experience.
 
 Here, we have a convention in which XML reports are generated only when running in a recognized Continuous Integration system:
 
