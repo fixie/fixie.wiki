@@ -112,7 +112,7 @@ class TestProject : ITestProject
 
 # XML Reports
 
-For other Continuous Integration systems, you can enable XML reporting using the xUnit 2 format as a fallback. Here, we have a convention in which XML reports are generated only when running in a recognized CI system:
+You can enable XML reporting using the xUnit 2 format. Here, we have a convention in which XML reports are generated only when running in a recognized Continuous Integration system:
 
 ```cs
 class TestProject : ITestProject
