@@ -197,3 +197,122 @@ class GitHubReport :
 ```
 
 </details>
+
+
+## Recipe: JSON Report
+
+In this custom report, we output all test results to the filesystem in JSON format, and conditionally register the report to run only in Continuous Integration environments.
+
+<details><summary>JsonReport.cs</summary>
+
+```cs
+using System;
+using System.IO;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading.Tasks;
+using Fixie.Reports;
+using static System.Text.Json.JsonSerializer;
+
+public class JsonReport :
+    IHandler<ExecutionStarted>,
+    IHandler<TestSkipped>,
+    IHandler<TestPassed>,
+    IHandler<TestFailed>,
+    IHandler<ExecutionCompleted>
+{
+    readonly TestEnvironment environment;
+    readonly string absoluteOrRelativePath;
+    readonly JsonSerializerOptions options;
+    
+    FileStream? stream;
+    StreamWriter? writer;
+    bool first;
+
+    public JsonReport(TestEnvironment environment, string absoluteOrRelativePath)
+    {
+        this.environment = environment;
+        this.absoluteOrRelativePath = absoluteOrRelativePath;
+
+        options = new JsonSerializerOptions();
+        options.Converters.Add(new ExceptionConverter());
+    }
+
+    public async Task Handle(ExecutionStarted message)
+    {
+        var fullPath = Path.Combine(environment.RootPath, absoluteOrRelativePath);
+
+        var directory = Path.GetDirectoryName(fullPath)!;
+
+        Directory.CreateDirectory(directory);
+
+        stream = new FileStream(fullPath, FileMode.Create);
+        writer = new StreamWriter(stream);
+        first = true;
+
+        await environment.Console.WriteLineAsync("Saving test results to " + fullPath);
+
+        await writer.WriteLineAsync("[");
+    }
+
+    public async Task Handle(TestSkipped message) => await Append(message);
+
+    public async Task Handle(TestPassed message) => await Append(message);
+
+    public async Task Handle(TestFailed message) => await Append(message);
+
+    public Task Handle(ExecutionCompleted message)
+    {
+        writer?.WriteLine();
+        writer?.WriteLine("]");
+
+        writer?.Dispose();
+        stream?.Dispose();
+
+        return Task.CompletedTask;
+    }
+
+    async Task Append<TMessage>(TMessage message)
+    {
+        if (writer != null)
+        {
+            if (first)
+                first = false;
+            else
+                await writer.WriteLineAsync(",");
+
+            await writer.WriteAsync(Serialize(message, options));
+        }
+    }
+
+    class ExceptionConverter : JsonConverter<Exception>
+    {
+        public override Exception Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+            => throw new NotImplementedException();
+
+        public override void Write(Utf8JsonWriter writer, Exception value, JsonSerializerOptions options)
+        {
+            writer.WriteStartObject();
+            writer.WriteString("Exception", value.ToString());
+            writer.WriteEndObject();
+        }
+    }
+}
+```
+
+</details>
+
+<details><summary>TestProject.cs</summary>
+
+```cs
+class TestProject : ITestProject
+{
+   public void Configure(TestConfiguration configuration, TestEnvironment environment)
+   {
+      if (environment.IsContinuousIntegration())
+         configuration.Reports.Add(new JsonReport(environment, "Report.json"));
+   }
+}
+```
+
+</details>
