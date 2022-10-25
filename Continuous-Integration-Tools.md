@@ -23,18 +23,3 @@ When `dotnet fixie` runs under TeamCity, results are reported automatically.
 # AppVeyor
 
 When `dotnet fixie` runs under AppVeyor, results are reported automatically.
-
-# XML Reports
-
-For other Continuous Integration systems, you can enable XML reporting using the xUnit 2 format as a fallback. Here, we have a convention in which XML reports are generated only when running in a recognized CI system:
-
-```cs
-class TestProject : ITestProject
-{
-   public void Configure(TestConfiguration configuration, TestEnvironment environment)
-   {
-      if (environment.IsContinuousIntegration())
-         configuration.Reports.Add(new XmlReport(environment, "Report.xml"));
-   }
-}
-```
