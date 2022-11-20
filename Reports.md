@@ -308,7 +308,9 @@ public class JsonReport :
         public override void Write(Utf8JsonWriter writer, Exception value, JsonSerializerOptions options)
         {
             writer.WriteStartObject();
-            writer.WriteString("Exception", value.ToString());
+            writer.WriteString("Message", value.Message);
+            writer.WriteString("Type", value.GetType().FullName);
+            writer.WriteString("StackTrace", value.StackTraceSummary());
             writer.WriteEndObject();
         }
     }
