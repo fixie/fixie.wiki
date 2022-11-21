@@ -93,6 +93,27 @@ class TestProject : ITestProject
 environment.Console.WriteLine(message.TestCase);
 ```
 
+## Stack Trace Summaries
+
+When a test fails by throwing an exception, you likely want to report that exception's stack trace to aid debugging. Naturally, though, the full stack trace includes some "noise" describing the lines of code encountered *in the test runner* leading up to the invocation of the test:
+
+```
+   at Example.CalculatorTests.ShouldAdd() in C:\path\to\solution\Example\CalculatorTests.cs:line 56
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodInvoker.Invoke(Object obj, IntPtr* args, BindingFlags invokeAttr)
+--- End of stack trace from previous location ---
+   at Fixie.MethodInfoExtensions.CallResolvedMethod(MethodInfo resolvedMethod, Object instance, Object[] parameters) in /home/runner/work/fixie/fixie/src/Fixie/MethodInfoExtensions.cs:line 38
+   at Fixie.Test.RunCore(Object instance, Object[] parameters) in /home/runner/work/fixie/fixie/src/Fixie/Test.cs:line 182
+```
+
+The `Exception.StackTraceSummary()` extension method can simplify stack traces for reporting purposes, presenting them as if execution begins at the test method itself:
+
+```
+   at Example.CalculatorTests.ShouldAdd() in C:\path\to\solution\Example\CalculatorTests.cs:line 56
+```
+
+**Note:** When `Exception.StackTraceSummary()` cannot confidently identify test runner implementation details to omit, it will err on the safe side by returning the full original stack trace. If you encounter a situation where you see the full stack trace, please submit a minimal repro case and target framework version in an issue, so that `Exception.StackTraceSummary()` can be improved.
+
 ## Conditional Registration of Reports
 
 Naturally, reports can be conditionally added based on whatever logic is appropriate to you. The most common scenario is to conditionally include reports depending on whether the run is for a local development environment or an automated continuous integration environment. To include different reports based on that environment, inspect `environment.IsDevelopment()` or its opposite `environment.IsContinuousIntegration()`:
