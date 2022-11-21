@@ -29,6 +29,7 @@ Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis 
   * [[Registering a Report|Reports#registering-a-report]]
   * [[Test Environment Context|Reports#test-environment-context]]
   * [[Reliable Console Output|Reports#reliable-console-output]]
+  * [[Stack Trace Summaries|Reports#stack-trace-summaries]]
   * [[Conditional Registration of Reports|Reports#conditional-registration-of-reports]]
   * [[XML Reports|Reports#xml-reports]]
   * [[Recipe: GitHub Actions|Reports#recipe-github-actions]]
