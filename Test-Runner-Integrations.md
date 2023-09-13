@@ -41,4 +41,4 @@ Unlike Visual Studio Test Explorer, when a test method has multiple test cases, 
 
 # Other IDEs
 
-Any IDE capable of working with .NET Test Adapters works with Fixie. In addition to the above IDE tools, we've had success with Visual Studio for Mac as well as third-party extensions in Visual Studio Code.
+Any IDE capable of working with .NET Test Adapters works with Fixie.
