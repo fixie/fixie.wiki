@@ -63,7 +63,7 @@ Please start by opening an Issue to discuss the motivation, the proposed change,
 
 An *anticipated* PR for adding or removing a target framework must follow the guidance below *to the letter* to ensure success.
 
-* We commit to the following "support windows" *(last updated 2022-10-09)*:
+* We commit to the following "support windows" *(last updated 2023-09-18)*:
 
     | Fixie Version  | Supported Target Frameworks |
     | ------------- | ------------- |
