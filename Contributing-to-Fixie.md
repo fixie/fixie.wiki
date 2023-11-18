@@ -140,7 +140,7 @@ An *anticipated* PR for adding or removing a target framework must follow the gu
    
    Commit.
 
-3. Visit `Fixie.Tests.csproj`, `Fixie.TestAdapter.csproj`, and `Fixie.csproj` in that order, removing the target framework from `<TargetFrameworks>` and resolving any build issues. The most likely build issue at this moment comes in the form of now-invalid `#if` conditional compilation referring to the old framework. This is a good opportunity to remove now-dead code.
+3. Visit `Fixie.Tests.csproj`, `Fixie.TestAdapter.csproj`, and `Fixie.csproj` in that order, removing the target framework from `<TargetFrameworks>` and resolving any build issues. The most likely build issue at this moment comes in the form of now-invalid `#if` conditional compilation referring to the old framework. This is a good opportunity to remove now-dead code. Although we write our `#if` conditionals such that phasing out and old framework would produce desirable attention-getting build errors, it is possible that some conditional is phrased in a way that removing the framework silently affects the conditional or leaves dead code quietly in place: review **all** `#if` conditionals whether they produced build errors or not.
    
    Commit.
 
@@ -159,4 +159,6 @@ An *anticipated* PR for adding or removing a target framework must follow the gu
 6. Remove the old target framework's *Major.Minor* .NET SDK version number from all GitHub Actions workflows when `actions/setup-dotnet` is invoked, now that it is no longer needed for reliable builds.
    
    Commit.
+
+7. Perform a repo-wide text search for the old target framework moniker (e.g. `net8.0`) in case there are any remaining mentions needing update.
 </details>
