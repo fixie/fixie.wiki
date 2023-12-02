@@ -40,7 +40,7 @@ Usage: dotnet fixie [project]... [options] [-- [custom arguments]...]
 
 The optional argument `--tests` (abbreviated `-t`) lets you specify which tests to run.
 
-A full test name match will run that single test:
+A full test name will run that single test:
 
     dotnet fixie MyTestProject --tests Full.Namespace.MyTestClass.MyTestMethod
 
