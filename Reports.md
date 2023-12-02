@@ -1,6 +1,6 @@
 Fixie's reporting infrastructure enables its integrations with Continuous Integration systems and IDEs. In each case, the integrations listen in on pivotal events ("Execution Started", "Test Passed", "Test Failed", "Execution Completed", etc.) and map that event data to each target system. This same reporting mechanism is available to end users for custom reporting.
 
-You can define any number of stateful report classes reacting to these events, and conditionally register them for inclusion during a test assembly's discovery and execution phases.
+You can define any number of stateful report classes reacting to these events, and conditionally register them for inclusion during a test assembly's execution phase.
 
 
 ## Defining a Report
@@ -34,7 +34,6 @@ class MyCustomReport :
 
 | Event Type           | Description                                                           |
 | -------------------- | --------------------------------------------------------------------- |
-| `TestDiscovered`     | Fired once per discovered test method.                                |
 | `ExecutionStarted`   | Fired once at the start of the execution phase for the test assembly. |
 | `TestStarted`        | Fired when an individual test has started execution.                  |
 | `TestPassed`         | Fired when an individual test has passed.                             |
