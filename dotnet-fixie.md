@@ -44,17 +44,39 @@ A full test name match will run that single test:
 
     dotnet fixie MyTestProject --tests Full.Namespace.MyTestClass.MyTestMethod
 
-To avoid having to type the full namespace or method name, there is an implicit wildcard at the start and end of the pattern. Here we run an entire test class:
+To avoid having to type the full name, since most test name prefixes are similar, there is an implicit wildcard at the start of the pattern:
 
-    dotnet fixie MyTestProject --tests MyTestClass
+    dotnet fixie MyTestProject --tests MyTestClass.MyTestMethod
 
-There is an implicit lowercase letter wildcard, whenever a capital letter is followed by a non-lowercase character. In other words, you can type "MTC" to match "MyTestClass". Here we run a select few related tests within that class:
+An explicit `*` wildcard will match any sequence of zero or more characters:
 
-    dotnet fixie MyTestProject --tests MTC.ShouldValidateThat
+    dotnet fixie MyTestProject --tests MyTest*.*estMetho*
 
-Although unnecessary in most realistic cases, an explicit `*` wildcard will match any sequence of zero or more characters:
+Here we run an entire test class:
 
-    dotnet fixie MyTestProject --tests MTC.*Validate
+    dotnet fixie MyTestProject --tests MyTestClass.*
+
+Leveraging the *PascalCase* naming convention of .NET namespaces, classes, and methods, there is an implicit lowercase letters wildcard whenever a capital letter is not followed by a lowercase letter. In other words, you can type "MTC" to match "MyTestClass". Here we run a select few related tests within that class:
+
+    dotnet fixie MyTestProject --tests MTC.ShouldValidateThat*
+
+Or even more succinctly:
+
+    dotnet fixie MyTestProject --tests MTC.SVT*
+
+Here we run a single test, where the method name alone was unique in the assembly:
+
+    dotnet fixie MyTestProject --tests ShouldValidatePhoneNumber
+
+Or even more succinctly:
+
+    dotnet fixie MyTestProject --tests SVPN
+
+When a pattern matches zero tests, the run fails with a nonzero exit code:
+
+    dotnet fixie MyTestProject --tests NonMatchingPattern
+
+    No tests match the specified pattern: NonMatchingPattern
 
 When all tests are run by omitting the `--tests` argument, passing tests are omitted for brevity. However, because a `--tests` pattern may in fact be more inclusive than the developer intended, the console output will include *passing* test names in addition to other test results as feedback whenever this argument is used.
 
