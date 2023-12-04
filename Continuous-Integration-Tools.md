@@ -19,7 +19,3 @@ steps:
 # TeamCity
 
 When `dotnet fixie` runs under TeamCity, results are reported automatically.
-
-# AppVeyor
-
-When `dotnet fixie` runs under AppVeyor, results are reported automatically.
