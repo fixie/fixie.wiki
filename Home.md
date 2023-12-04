@@ -23,7 +23,6 @@ Fixie is a .NET test framework similar to NUnit and xUnit, but with an emphasis 
 * [[Continuous Integration Tools|Continuous-Integration-Tools]]
   * [[Azure DevOps|Continuous-Integration-Tools#azure-devops]]
   * [[TeamCity|Continuous-Integration-Tools#teamcity]]
-  * [[AppVeyor|Continuous-Integration-Tools#appveyor]]
 * [[Reports|Reports]]
   * [[Defining a Report|Reports#defining-a-report]]
   * [[Registering a Report|Reports#registering-a-report]]
