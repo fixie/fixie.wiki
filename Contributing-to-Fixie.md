@@ -57,13 +57,13 @@ Please start by opening an Issue to discuss the motivation, the proposed change,
 
 ## Target Framework Changes
 
-**Honestly, you probably don't want to do this. *Here be dragons!*** Adding or removing a target framework (eg. `netcoreapp3.1`, `net7.0`) is especially impactful and carries with it several gotchas specific to Fixie's roadmap planning, implementation, and end user environment support goals.
+**Honestly, you probably don't want to do this. *Here be dragons!*** Adding or removing a target framework (eg. `net9.0`) is especially impactful and carries with it several gotchas specific to Fixie's roadmap planning, implementation, and end user environment support goals.
 
 **An unanticipated PR for adding or removing a target framework will be closed.**
 
 An *anticipated* PR for adding or removing a target framework must follow the guidance below *to the letter* to ensure success.
 
-* We commit to the following "support windows" *(last updated 2023-09-18)*:
+* We commit to the following "support windows":
 
     | Fixie Version  | Supported Target Frameworks |
     | ------------- | ------------- |
@@ -74,15 +74,15 @@ An *anticipated* PR for adding or removing a target framework must follow the gu
 
     * As soon as a new target framework has a Release Candidate published, we can experiment with it in a branch, following the PR guidance below, but should **not** merge that work as sound until after the final release is published.
 
-* We can only remove a target framework in agreement with Fixie's roadmap and promised support window. Otherwise, we break the experience for end users who are still using the older framework. In general, we defer removing a framework until the next planned breaking major version of Fixie, and when we do we take into account Microsoft's own support windows. Although in general we wish to drop target frameworks when the frameworks themselves fall out of Microsoft's support window, it's more important to this project that we avoid breaking end users who aren't able to migrate away from them as aggressively. For example, because every *other* .NET release is a Long Term Support release, we are very likely to retain the intervening non-LTS target frameworks longer than their official sunset date by Microsoft.
+* We can only remove a target framework in agreement with Fixie's roadmap and promised support window. Otherwise, we break the experience for end users who are still using the older framework. In general, we defer removing a framework until the next planned breaking major version of Fixie, and when we do we take into account Microsoft's own support windows in deciding what to deprecate. Although in general we wish to drop target frameworks when the frameworks themselves fall out of Microsoft's support window, it's more important to this project that we avoid breaking end users who aren't able to migrate away from them as aggressively. A team *trying* to upgrade from a deprecated target framework needs their tests to run throughout the process! Also, because every *other* .NET release is a Long Term Support release, we are very likely to retain the intervening non-LTS target frameworks longer than their official sunset date by Microsoft.
 
 * Since removing old frameworks often raises the lowest common C# version available to us, it can be tempting to adopt new language features in the same PR when removing a target framework. Do not mix such changes in with the target framework removal PR. We'd rather adopt such things with care in separate PRs so that the historically-challenging framework changes can be evaluated as easily as possible.
 
-* Because target framework changes are already subtle enough to warrant these instructions, and because target framework changes **significantly increase the end to end QA effort prior to a Fixie release**, avoid including any additional changes in the branch, deferring nice-to-haves for subsequent work. **In particular, due to the fact that VsTest is incredibly difficult to successfully integrate with and has accounted for at least 90% of Fixie's development effort over its lifetime, do not include any more touches to `Fixie.TestAdapter` than are strictly required by the target framework changes.** `Fixie.TestAdapter` is a radioactive room: you put on your hazard suit, you get in and out as quickly as possible while interacting with as few things as possible, and you thank your lucky stars that you've made it out alive.
+* Because target framework changes are already subtle enough to warrant these instructions, and because target framework changes **significantly increase the end to end QA effort prior to a Fixie release**, avoid including any additional changes in the branch, deferring nice-to-haves for subsequent work. If during development you detect a *need* for an additional change, consider this as evidence for that change to be submitted in isolation *prior* to this PR, so that this PR can stick to the guided commits below.
 
-* If you need to add or update `#if` conditional compilation logic, try to phrase those blocks with explicit mentions of the relevant frameworks (e.g. `#if NET6_0`). When dealing with `#else`, make sure that the overall conditional is phrased such that the oldest framework appears literally in the directives. Imagine years later when that specific target framework is to be removed: by phrasing these explicitly with their eventual removal in mind, we set ourselves up for success, ensuring the compiler will alert us to dead code at the time the target framework is later removed, automating the elimination of dead code and avoiding subtle silent behavior changes!
+* If you need to add or update `#if` conditional compilation logic, try to phrase those blocks with explicit mentions of the relevant frameworks (e.g. `#if NET9_0`). When dealing with `#else`, make sure that the overall conditional is phrased such that the *oldest framework appears literally in the directives*. Imagine years later when that specific target framework is to be removed: by phrasing these explicitly with their eventual removal in mind, we set ourselves up for success, ensuring that simple repo-wide text searches will draw us to every location that needs attention at the time the target framework is removed, ensuring the elimination of dead code and avoiding subtle silent behavior changes!
 
-* Do not use automated migration tools. Fixie has too many atypical constraints for such tools to work, and verifying the output at code review time would involve doing the work again manually in a throw-away branch and then comparing the branches anyway, which as outlined below results in a nicely focused branch that is easy to review on its own.
+* Do not use automated migration tools. Fixie has too many atypical constraints for such tools to work, and verifying the output at code review time would involve doing the work again manually in a throw-away branch and then diffing the branch heads anyway, which as outlined below results in a nicely focused branch that is easy to review on its own.
 
 * The code changes provoked by build and test failures during the processes below tend to be subtle and impactful. Making a change just to get a test to turn green, for instance, might in fact be hiding a new defect or regression. Be sure to provide context and reasoning behind each code change in the commits themselves. This increases the chances of a successful and swift code review and merge.
 
@@ -130,31 +130,39 @@ An *anticipated* PR for adding or removing a target framework must follow the gu
 
 <details><summary>Follow exactly this commit by commit guidance...</summary>
 
-1. Visit and address the `<TargetFramework>` in `Fixie.Console.csproj`.
-   
-   This project must only target the *lowest* supported target framework version. Therefore, when removing the target framework present in this project, the real move is to update it to the *new* lowest end of the support window.
-   
-   Commit.
+These commits approach the projects in dependency order, so that the whole solution meaningfully builds and passes tests at each step. For the steps that alter a project's `<TargetFramework>` or `<TargetFrameworks>` values, the commit should show the update to that value, the resolution of any resulting build errors, and the removal of now-unreachable code for affected `#if` conditional compilation directives. After the project-specific commit, there should be no remaining occurrences of the corresponding conditional compilation symbol in that project. Additionally, scan all `#if` directives in that project in case they are indirectly affected by the removal of the target framework, such as implicit relevance when some *other* symbol is negated (e.g. `#if !NET9_0` blocks may be affected when `net8.0` is being removed).
 
-2. Visit `Fixie.Tests.csproj`, `Fixie.TestAdapter.csproj`, and `Fixie.csproj` in that order, removing the target framework from `<TargetFrameworks>` and resolving any build issues. The most likely build issue at this moment comes in the form of now-invalid `#if` conditional compilation referring to the old framework. This is a good opportunity to remove now-dead code. Although we write our `#if` conditionals such that phasing out and old framework would produce desirable attention-getting build errors, it is possible that some conditional is phrased in a way that removing the framework silently affects the conditional or leaves dead code quietly in place: review **all** `#if` conditionals whether they produced build errors or not.
-   
-   Commit.
+1. Fixie.Tests.csproj
 
-3. Due to unfortunate influence from the atypical `Microsoft.NET.Test.Sdk` package, `Fixie.TestAdapter` is packaged using an explicit `*.nuspec` file. Any change to the `<TargetFrameworks>` and `<PackageReference ...>` elements must be mirrored in the nuspec. In particular, `<dependencies>` will have a `<group ...>` and a `<file ...>` dedicated to the old target framework that should be removed.
+   Commit:
+   > Remove deprecated target framework from the `Fixie.Tests` project, phasing out now-unreachable conditional compilation paths.
 
-   Commit.
+2. Fixie.TestAdapter.csproj
 
-4. Run `pwsh ./build.ps1 --pack` to locally exercise the packaging steps and resolve any issues.
-   
-   The most likely thing to go wrong here would be in failing to mirror `Fixie.TestAdapter` changes in both the `*.csproj` and `*.nuspec` files.
-   
-   Verify that all built package files have the same intended version number. For example, in the past `Fixie.TestAdapter` could silently and incorrectly take on the version 1.0.0.
-   
-   Commit.
+   Commit:
+   > Remove deprecated target framework from the `Fixie.TestAdapter` project, phasing out now-unreachable conditional compilation paths.
 
-5. Remove the old target framework's *Major.Minor* .NET SDK version number from all GitHub Actions workflows when `actions/setup-dotnet` is invoked, now that it is no longer needed for reliable builds.
-   
-   Commit.
+3. Fixie.TestAdapter.nuspec
 
-6. Perform a repo-wide text search for the old target framework moniker (e.g. `net8.0`) in case there are any remaining mentions needing update.
+   Due to unfortunate influence from the atypical `Microsoft.NET.Test.Sdk` package, `Fixie.TestAdapter` is packaged using an explicit `*.nuspec` file. Any change to the `<TargetFrameworks>` and `<PackageReference ...>` elements in the previous commit must be mirrored in the nuspec. In particular, `<group ...>` and `<file ...>` elements will be dedicated to each intended target framework.
+
+   Commit:
+   > Remove deprecated target framework from the `Fixie.TestAdapter` nuspec, so that it aligns with the corresponding csproj.
+
+4. Fixie.csproj
+
+   Commit:
+   > Remove deprecated target framework from the `Fixie` project, phasing out now-unreachable conditional compilation paths.
+
+5. Fixie.Console.csproj
+
+   Because it defines a `dotnet ...` tool, this project must only target the *lowest* supported target framework version. Therefore, when removing the target framework present in this project, the real move is to update it to the *new* lowest end of the support window.
+
+   Commit:
+   > Raise deprecated target framework in the `Fixie.Console` project to the next lowest target framework found across all projects, allowing `RollForward` to provide cover for the supported framework range.
+
+6. Remove the old target framework's *Major.Minor* .NET SDK version number from all GitHub Actions workflows when `actions/setup-dotnet` is invoked, now that it is no longer needed for reliable Continuous Integration.
+   
+   Commit:
+   > Remove setup of deprecated .NET SDK from GitHub Actions workflows, now that no projects in the solution depend on the associated target framework at runtime.
 </details>
