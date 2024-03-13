@@ -190,7 +190,7 @@ class ParameterizedExecution : IExecution
       {
          if (test.HasParameters)
          {
-            foreach (var parameters in test.GetAll<InputAttribute>().Select(x => x.Parameters))
+            foreach (var parameters in test.GetAll<Input>().Select(x => x.Parameters))
                await test.Run(parameters);
          }
          else
