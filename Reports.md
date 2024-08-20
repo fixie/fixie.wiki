@@ -241,13 +241,13 @@ In this custom report, we output all test results to the filesystem in JSON form
 <details><summary>JsonReport.cs</summary>
 
 ```cs
-using System;
-using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Threading.Tasks;
+using Fixie;
 using Fixie.Reports;
 using static System.Text.Json.JsonSerializer;
+
+namespace CustomConvention.Tests;
 
 public class JsonReport :
     IHandler<ExecutionStarted>,
@@ -257,36 +257,29 @@ public class JsonReport :
     IHandler<ExecutionCompleted>
 {
     readonly TestEnvironment environment;
-    readonly string absoluteOrRelativePath;
     readonly JsonSerializerOptions options;
-    
+    readonly string path;
+
     FileStream? stream;
     StreamWriter? writer;
     bool first;
 
-    public JsonReport(TestEnvironment environment, string absoluteOrRelativePath)
+    public JsonReport(TestEnvironment environment)
     {
         this.environment = environment;
-        this.absoluteOrRelativePath = absoluteOrRelativePath;
 
-        options = new JsonSerializerOptions();
+        options = new JsonSerializerOptions { WriteIndented = true };
         options.Converters.Add(new ExceptionConverter());
+
+        path = Path.Combine(environment.RootPath, "TestResults.json");
     }
 
     public async Task Handle(ExecutionStarted message)
     {
-        var fullPath = Path.Combine(environment.RootPath, absoluteOrRelativePath);
-
-        var directory = Path.GetDirectoryName(fullPath)!;
-
-        Directory.CreateDirectory(directory);
-
-        stream = new FileStream(fullPath, FileMode.Create);
+        stream = new FileStream(path, FileMode.Create);
         writer = new StreamWriter(stream);
         first = true;
-
-        await environment.Console.WriteLineAsync("Saving test results to " + fullPath);
-
+        
         await writer.WriteLineAsync("[");
     }
 
@@ -304,6 +297,8 @@ public class JsonReport :
         writer?.Dispose();
         stream?.Dispose();
 
+        environment.Console.WriteLine($"Report: {path}");
+        
         return Task.CompletedTask;
     }
 
@@ -347,7 +342,7 @@ class TestProject : ITestProject
    public void Configure(TestConfiguration configuration, TestEnvironment environment)
    {
       if (environment.IsContinuousIntegration())
-         configuration.Reports.Add(new JsonReport(environment, "Report.json"));
+         configuration.Reports.Add(new JsonReport(environment));
    }
 }
 ```
