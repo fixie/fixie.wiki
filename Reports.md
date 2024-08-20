@@ -228,8 +228,6 @@ using Fixie;
 using Fixie.Reports;
 using static System.Text.Json.JsonSerializer;
 
-namespace CustomConvention.Tests;
-
 public class JsonReport :
     IHandler<ExecutionStarted>,
     IHandler<TestSkipped>,
@@ -343,8 +341,6 @@ This format is generally ill-advised. Consider it an integration of last resort 
 using System.Xml.Linq;
 using Fixie;
 using Fixie.Reports;
-
-namespace CustomConvention.Tests;
 
 public class XUnitV2XmlReport :
     IHandler<TestSkipped>,
