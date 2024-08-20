@@ -520,7 +520,14 @@ public class XUnitV2XmlReport :
 <details><summary>TestProject.cs</summary>
 
 ```cs
-
+class TestProject : ITestProject
+{
+   public void Configure(TestConfiguration configuration, TestEnvironment environment)
+   {
+      if (environment.IsContinuousIntegration())
+         configuration.Reports.Add(new XUnitV2XmlReport(environment));
+   }
+}
 ```
 
 </details>
