@@ -139,9 +139,7 @@ Here, we output a high level summary of test counts:
 <details><summary>GitHubReport.cs</summary>
 
 ```cs
-using System.Collections.Generic;
-using System.IO;
-using System.Threading.Tasks;
+using Fixie;
 using Fixie.Reports;
 using static System.Environment;
 
@@ -159,29 +157,39 @@ class GitHubReport(TestEnvironment environment) :
 
     public async Task Handle(ExecutionCompleted message)
     {
+        string severity;
         string detail;
 
         if (message.Total == 0)
         {
+            severity = "red";
             detail = "No tests found.";
         }
         else
         {
-            var parts = new List<string>();
+            severity = "green";
+
+            List<string> parts = [];
 
             if (message.Passed > 0)
                 parts.Add($"{message.Passed} passed");
 
             if (message.Skipped > 0)
+            {
+                severity = "yellow";
                 parts.Add($"{message.Skipped} skipped");
+            }
 
             if (message.Failed > 0)
+            {
+                severity = "red";
                 parts.Add($"{message.Failed} failed");
+            }
 
             detail = string.Join(", ", parts);
         }
 
-        await AppendToJobSummary($"{detail}{NewLine}{NewLine}");
+        await AppendToJobSummary($":{severity}_circle: {detail}{NewLine}{NewLine}");
     }
 
     static async Task AppendToJobSummary(string summary)
