@@ -145,15 +145,10 @@ using System.Threading.Tasks;
 using Fixie.Reports;
 using static System.Environment;
 
-class GitHubReport :
+class GitHubReport(TestEnvironment environment) :
     IHandler<ExecutionStarted>,
     IHandler<ExecutionCompleted>
 {
-    readonly TestEnvironment environment;
-
-    public GitHubReport(TestEnvironment environment)
-        => this.environment = environment;
-
     public async Task Handle(ExecutionStarted message)
     {
         var assembly = Path.GetFileNameWithoutExtension(environment.Assembly.Location);
