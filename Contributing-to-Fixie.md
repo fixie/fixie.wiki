@@ -1,6 +1,6 @@
-Outside contributions to Fixie's development have been pivotal to its success. They've fixed bugs, fleshed out existing features, and have ensured the solution behaves consistently across cultures. In particular, outside contributions were key to enabling Visual Studio and JetBrains integrations, and without those the project would be close to useless.
+## Start With an Issue
 
-However, some kinds of contributions tend to be hard to adopt swiftly, if at all. Before making a contribution, be sure to take the following guidance into account.
+It's best to start the discussion with an Issue. This way, we can come to agreement and set expectations before you commit time and effort to a change that might be rejected.
 
 
 ## Bug Fixes
@@ -21,7 +21,7 @@ Receiving a PR is a job. A job can be welcome and fulfilling, but a job with no 
 
 **An unanticipated PR that adds a new feature is very likely to be rejected.**
 
-Fixie's primary design goal is to provide a minimal API with flexible customization hooks *so that adding new features won't even be necessary*. If something feels like a missing feature, there is either a customization hook for that *or the real missing feature is the missing customization hook*.  
+The Fixie organization's driving design goal is to provide minimal APIs with flexible and idiomatic customization mechanisms *so that adding new features won't even be necessary*. If something feels like a missing feature, the real missing feature may be some broader change to the customization mechanisms.
 
 Please start by opening an Issue to discuss the use case and the proposed change.
 
@@ -30,7 +30,7 @@ Please start by opening an Issue to discuss the use case and the proposed change
 
 **An unanticipated PR that includes breaking changes is very likely to be rejected.**
 
-To minimize wasted effort and rework, Fixie's major version bumps need to take into account the .NET framework release cycle as detailed below. We need to coordinate and plan ahead for breaking changes that would involve a major version bump.
+To minimize wasted effort and rework, major version bumps need to take into account the .NET framework release cycle as detailed below. We need to coordinate and plan ahead for breaking changes that would involve a major version bump.
 
 A breaking change also has a large hidden cost in the QA effort prior to a release: most of Fixie's development effort hides in its IDE integrations, which can only truly be tested by hand in end-to-end sample solutions outside of the Fixie solution itself.
 
@@ -57,7 +57,7 @@ Please start by opening an Issue to discuss the motivation, the proposed change,
 
 ## Target Framework Changes
 
-**Honestly, you probably don't want to do this. *Here be dragons!*** Adding or removing a target framework (eg. `net9.0`) is especially impactful and carries with it several gotchas specific to Fixie's roadmap planning, implementation, and end user environment support goals.
+**Honestly, you probably don't want to do this.** Adding or removing a target framework (eg. `net9.0`) is especially impactful and carries with it several gotchas specific to Fixie's roadmap planning, implementation, and end user environment support goals.
 
 **An unanticipated PR for adding or removing a target framework will be closed.**
 
@@ -70,19 +70,19 @@ An *anticipated* PR for adding or removing a target framework must follow the gu
     | `3.x`  | `netcoreapp3.1`, `net6.0`, `net7.0`, `net8.0` |
     | *4.x (planned)* | `net8.0`  |
 
-* We can adopt a new target framework the moment it is available, taking care to treat it as a non-breaking change to Fixie. Additionally, we want to add such a framework *before* the next breaking major version bump to Fixie itself, to ensure end users have a frictionless upgrade path as they migrate their own solutions to newer target frameworks.
+* We can adopt a new target framework the moment it is available, taking care to treat it as a non-breaking change. Additionally, we want to add such a framework *before* the next breaking major version bump to this project, to ensure end users have a frictionless upgrade path as they migrate their own solutions to newer target frameworks.
 
     * As soon as a new target framework has a Release Candidate published, we can experiment with it in a branch, following the PR guidance below, but should **not** merge that work as sound until after the final release is published.
 
-* We can only remove a target framework in agreement with Fixie's roadmap and promised support window. Otherwise, we break the experience for end users who are still using the older framework. In general, we defer removing a framework until the next planned breaking major version of Fixie, and when we do we take into account Microsoft's own support windows in deciding what to deprecate. Although in general we wish to drop target frameworks when the frameworks themselves fall out of Microsoft's support window, it's more important to this project that we avoid breaking end users who aren't able to migrate away from them as aggressively. A team *trying* to upgrade from a deprecated target framework needs their tests to run throughout the process! Also, because every *other* .NET release is a Long Term Support release, we are very likely to retain the intervening non-LTS target frameworks longer than their official sunset date by Microsoft.
+* We can only remove a target framework in agreement with this project's roadmap and promised support window. Otherwise, we break the experience for end users who are still using the older framework. In general, we defer removing a framework until the next planned breaking major version, and when we do we take into account Microsoft's own support windows in deciding what to deprecate. Although in general we wish to drop target frameworks when the frameworks themselves fall out of Microsoft's support window, it's more important to this project that we avoid breaking end users who aren't able to migrate away from them as aggressively. A team *trying* to upgrade from a deprecated target framework needs their tests to run throughout the process! Also, because every *other* .NET release is a Long Term Support release, we are very likely to retain the intervening non-LTS target frameworks longer than their official sunset date by Microsoft.
 
 * Since removing old frameworks often raises the lowest common C# version available to us, it can be tempting to adopt new language features in the same PR when removing a target framework. Do not mix such changes in with the target framework removal PR. We'd rather adopt such things with care in separate PRs so that the historically-challenging framework changes can be evaluated as easily as possible.
 
-* Because target framework changes are already subtle enough to warrant these instructions, and because target framework changes **significantly increase the end to end QA effort prior to a Fixie release**, avoid including any additional changes in the branch, deferring nice-to-haves for subsequent work. If during development you detect a *need* for an additional change, consider this as evidence for that change to be submitted in isolation *prior* to this PR, so that this PR can stick to the guided commits below.
+* Because target framework changes are already subtle enough to warrant these instructions, and because target framework changes **significantly increase the end to end QA effort prior to each release**, avoid including any additional changes in the branch, deferring nice-to-haves for subsequent work. If during development you detect a *need* for an additional change, consider this as evidence for that change to be submitted in isolation *prior* to this PR, so that this PR can stick to the guided commits below.
 
 * If you need to add or update `#if` conditional compilation logic, try to phrase those blocks with explicit mentions of the relevant frameworks (e.g. `#if NET9_0`). When dealing with `#else`, make sure that the overall conditional is phrased such that the *oldest framework appears literally in the directives*. Imagine years later when that specific target framework is to be removed: by phrasing these explicitly with their eventual removal in mind, we set ourselves up for success, ensuring that simple repo-wide text searches will draw us to every location that needs attention at the time the target framework is removed, ensuring the elimination of dead code and avoiding subtle silent behavior changes!
 
-* Do not use automated migration tools. Fixie has too many atypical constraints for such tools to work, and verifying the output at code review time would involve doing the work again manually in a throw-away branch and then diffing the branch heads anyway, which as outlined below results in a nicely focused branch that is easy to review on its own.
+* Do not use automated migration tools. Verifying the output at code review time would involve doing the work again manually in a throw-away branch and then diffing the branch heads anyway, which as outlined below results in a nicely focused branch that is easy to review on its own.
 
 * The code changes provoked by build and test failures during the processes below tend to be subtle and impactful. Making a change just to get a test to turn green, for instance, might in fact be hiding a new defect or regression. Be sure to provide context and reasoning behind each code change in the commits themselves. This increases the chances of a successful and swift code review and merge.
 
