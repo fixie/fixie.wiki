@@ -97,33 +97,40 @@ An *anticipated* PR for adding or removing a target framework must follow the gu
    Commit.
 
 2. Visit and address all `<TargetFramework>` and `<TargetFrameworks>` elements in project reference dependency order so that each individual `*.csproj` line touched can appear in distinct commits, making it more clear which other code changes are direct consequences of which `*.csproj` touches, and to ease development by letting you address things one at a time. The goal upon each `*.csproj` update is to get the solution compiling again. Common issues at this point include new compiler warnings and errors such as for working with new nullable reference type hints available in the new framework. You may also encounter build issues provoked by existing `#if` directives, urging you to account for the new target framework's own compilation symbol.
+
     1. Add the target framework to `<TargetFrameworks>` in `Fixie.csproj` and resolve any build issues.
        
        Commit.
+
     2. **Do NOT place the target framework in** `Fixie.Console.csproj`.
       
        As a `dotnet tool` definition, this project must only target the *lowest* framework from our framework support window. It relies on `<RollForward>Major</RollForward>` instead of cross-targeting, so that the command `dotnet fixie` will still work in the presence of varied installed frameworks.
+
     3. Add the target framework to `<TargetFrameworks>` in `Fixie.TestAdapter.csproj` and resolve any build issues.
        
        Commit.
+
     4. Due to unfortunate influence from the atypical `Microsoft.NET.Test.Sdk` package, `Fixie.TestAdapter` is packaged using an explicit `*.nuspec` file. Any change to the `<TargetFrameworks>` and `<PackageReference ...>` elements must be mirrored in the nuspec. In particular, `<dependencies>` needs a `<group ...>` dedicated to the new target framework and its dependencies, and the right build of `Fixie.TestAdapter.dll` must be explicitly placed into the package's `lib/` folder structure.
        
        Commit.
+
     5. Add the target framework to `<TargetFrameworks>` in `Fixie.Tests.csproj` and resolve any build issues.
        
        Commit.
+
 3. Now that the new target framework has been well-placed throughout the solution, and the solution builds, run all tests and resolve test failures.
 
    Since `Fixie.Tests` is targeting all the supported frameworks, this test run will be the first chance to expose any *runtime* behavior variance introduced by the new target framework. Ensure the tests can pass meaningfully across the target framework support window.
    
    Resolve each kind of failure in a dedicated commit with a clear explanation.
+
 4. Run `pwsh ./build.ps1 --pack` to locally exercise the packaging steps and resolve any issues.
    
    The most likely thing to go wrong here would be in failing to mirror `Fixie.TestAdapter` changes in both the `*.csproj` and `*.nuspec` files.
    
-   Verify that all built package files have the same intended version number. For example, in the past `Fixie.TestAdapter` could silently and incorrectly take on the version 1.0.0.
-   
-   Commit.
+   Verify that all built package files have the same intended version number.
+
+   Resolve each kind of failure in a dedicated commit with a clear explanation.
 </details>
 
 ### Removing a Supported Target Framework?
