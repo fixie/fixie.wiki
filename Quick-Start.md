@@ -22,8 +22,8 @@ Unlike MSTest and xUnit, **do not reference Microsoft.NET.Test.Sdk yourself**.
 To run tests from the command line with the `dotnet fixie` command, install [Fixie.Console](https://www.nuget.org/packages/Fixie.Console/) as a .NET local tool at the root of your repo:
 
 ```sh
-> dotnet new tool-manifest       # If you have not installed any tools in this repo yet.
-> dotnet tool install Fixie.Console --version 3.4.0
+λ dotnet new tool-manifest       # If you have not installed any tools in this repo yet.
+λ dotnet tool install Fixie.Console --version 3.4.0
 ```
 
 Add a test class to the project. By default, a test class is any class whose name ends with Tests, and public instance methods in that class will be treated as tests. The test class will be instantiated once per test method. These defaults can be customized, but provide a simple starting point:
@@ -49,8 +49,8 @@ public class CalculatorTests
 
 To run your tests from the command line, execute `dotnet fixie` indicating your test project(s):
 
-```
-$ dotnet fixie *.Tests
+```sh
+λ dotnet fixie *.Tests
 
 Running Example.Tests
 
