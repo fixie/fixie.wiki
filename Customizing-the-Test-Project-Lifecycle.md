@@ -86,6 +86,27 @@ class SampleExecution : IExecution
 
 It is tempting to add lots of `try`/`catch` logic within your `IExecution.Run` method, but doing so is generally ill-advised. If your test project lifecycle code is throwing exceptions here, you are in a severe undefined state anyway. Fixie provides error handling during such catastrophies, ensuring that every discovered test gets an unambiguous pass, fail, or skip result. Let your `IExecution` fail, and find your troubleshooting evidence in the test results.
 
+## Parallel Execution
+
+Starting with v4.0.0, `IExecution` may execute tests in parallel.
+
+> [!WARNING] 
+> Parallel test execution is not a zero-cost "Make It Go Faster" button. Choosing to run tests in parallel is a serious architectural decision affecting the design of sound tests. We cannot debug your interdependent tests. We cannot debug clever custom `IExecution` implementations.
+
+If you are using the [Default Convention](#the-default-convention) and your tests are designed for parallelism, you can opt for the equivalent `ParallelExecution`. They are implemented in the same way, except that the `DefaultConvention` uses a trivial `foreach` while `ParallelExecution` uses a `Parallel.ForEachAsync(...)` to make use of the available cores:
+
+```cs
+class TestProject : ITestProject
+{
+   public void Configure(TestConfiguration configuration, TestEnvironment environment)
+   {
+      configuration.Conventions.Add<DefaultDiscovery, ParallelExecution>();
+   }
+}
+```
+
+> [!WARNING] 
+> Custom `IExecution` implementations that run tests in parallel must ensure that each test completes before returning from `IExecution.Run(...)`. For guidance, see the implementation of `ParallelExecution`.
 
 ## Recipe: Attribute-Based Discovery
 
