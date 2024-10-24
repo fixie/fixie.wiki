@@ -106,7 +106,7 @@ class TestProject : ITestProject
 ```
 
 > [!WARNING] 
-> Custom `IExecution` implementations that run tests in parallel must ensure that each test completes before returning from `IExecution.Run(...)`. For guidance, see the implementation of `ParallelExecution`.
+> Custom `IExecution` implementations that run tests in parallel must ensure that each test *started* must *complete* before returning from `IExecution.Run(...)`. For guidance, see the implementation of `ParallelExecution`.
 
 ## Recipe: Attribute-Based Discovery
 
