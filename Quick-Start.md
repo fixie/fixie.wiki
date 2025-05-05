@@ -26,7 +26,7 @@ To run tests from the command line with the `dotnet fixie` command, install [Fix
 λ dotnet tool install Fixie.Console --version 4.1.0
 ```
 
-Add a test class to the project. By default, a test class is any class whose name ends with Tests, and public instance methods in that class will be treated as tests. The test class will be instantiated once per test method. These defaults can be customized, but provide a simple starting point:
+Add a test class to the project. By default, a test class is any class whose name ends with "Tests", and public instance methods in that class will be treated as tests. The test class will be instantiated once per test method. These defaults can be customized, but provide a simple starting point:
 
 ```cs
 using Shouldly;
