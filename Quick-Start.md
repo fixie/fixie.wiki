@@ -10,7 +10,7 @@ Unlike MSTest and xUnit, **do not reference Microsoft.NET.Test.Sdk yourself**.
 <!-- src/Example.Tests/Example.Tests.csproj -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Fixie.TestAdapter" Version="4.2.0" />
